@@ -1,0 +1,8 @@
+{
+  "appId": "com.yojanamitra.app",
+  "appName": "YojanaMitra",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
