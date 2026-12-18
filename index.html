@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YojanaMitra — सरकारी योजना पात्रता व आवेदन ऐप</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      background: #F1F5F9;
+      color: #0F172A;
+      margin: 0;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #F8FAFC;
+    }
+    @media (min-width: 1024px) {
+      .app-shell {
+        box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
+      }
+    }
+    .chip-active {
+      background: #EA580C !important;
+      color: #FFFFFF !important;
+      border-color: #EA580C !important;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.25);
+    }
+    .tab-active {
+      color: #EA580C !important;
+    }
+    .tab-active .tab-pill {
+      background: #FFF7ED;
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tricolor-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #FF9933 0%, #FF9933 33.3%, #FFFFFF 33.3%, #FFFFFF 66.6%, #138808 66.6%, #138808 100%);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Indian Civic Tricolor Bar -->
+    <div class="tricolor-bar sticky top-0 z-40"></div>
+
+    <!-- App Header -->
+    <header class="sticky top-1 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="landmark" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-lg font-extrabold tracking-tight text-slate-900 truncate">YojanaMitra</h1>
+              <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">ANDROID</span>
+            </div>
+            <p id="lbl-tagline" class="text-[11px] text-slate-500 truncate">सरकारी योजना पात्रता व आवेदन ऐप</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="relative flex items-center">
+            <i data-lucide="languages" class="w-4 h-4 text-orange-600 absolute left-2.5 pointer-events-none"></i>
+            <select id="lang-select" aria-label="Select Language" class="pl-8 pr-6 py-1.5 text-xs font-semibold bg-orange-50 text-orange-900 border border-orange-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 cursor-pointer">
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="en">English</option>
+              <option value="bn">বাংলা (Bengali)</option>
+              <option value="te">తెలుగు (Telugu)</option>
+              <option value="mr">मराठी (Marathi)</option>
+              <option value="ta">தமிழ் (Tamil)</option>
+              <option value="gu">ગુજરાતી (Gujarati)</option>
+              <option value="ur">اردو (Urdu)</option>
+              <option value="kn">ಕನ್ನಡ (Kannada)</option>
+              <option value="ml">മലയാളം (Malayalam)</option>
+              <option value="or">ଓଡ଼ିଆ (Odia)</option>
+              <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop Top Navigation Tabs -->
+      <nav class="hidden md:flex items-center gap-1 mt-3 pt-2 border-t border-slate-100">
+        <button data-nav="schemes" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          <i data-lucide="grid-2x2" class="w-4 h-4"></i>
+          <span class="nav-lbl-schemes">योजनाएं</span>
+        </button>
+        <button data-nav="eligibility" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+          <span class="nav-lbl-eligibility">पात्रता जांचें</span>
+        </button>
+        <button data-nav="tracker" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          <i data-lucide="bookmark-check" class="w-4 h-4"></i>
+          <span class="nav-lbl-tracker">मेरे आवेदन</span>
+          <span id="badge-tracker-desktop" class="ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-700">0</span>
+        </button>
+        <button data-nav="ai" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          <i data-lucide="bot" class="w-4 h-4 text-orange-600"></i>
+          <span>YojanaMitra AI</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-100 text-emerald-700">NEW</span>
+        </button>
+        <button data-nav="devplan" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+          <span class="nav-lbl-devplan">ऐप डेवलपमेंट प्लान</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 px-4 py-4 pb-24 md:pb-8">
+      <!-- PROFILE ACTIVE BANNER -->
+      <div id="profile-banner" class="hidden mb-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-2xl p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-2 fade-in">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p id="banner-title" class="text-sm font-bold leading-tight">पात्रता फ़िल्टर सक्रिय है</p>
+            <p id="banner-summary" class="text-xs text-emerald-50"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-edit-profile" class="px-3 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-xs font-semibold transition">बदलें</button>
+          <button id="btn-clear-profile" class="px-3 py-1.5 rounded-lg bg-white text-emerald-800 hover:bg-emerald-50 text-xs font-bold transition">सभी देखें</button>
+        </div>
+      </div>
+
+      <!-- VIEW 1: SCHEMES HOME -->
+      <section id="view-schemes" class="fade-in">
+        <!-- Hero Search Card -->
+        <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-orange-950 text-white rounded-2xl p-5 mb-4 shadow-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5 max-w-2xl">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-0.5 shadow-lg border-2 border-amber-300/80 overflow-hidden shrink-0">
+                <img src="data:image/jpeg;base64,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" alt="PM Narendra Modi" class="w-full h-full object-cover object-top rounded-xl" />
+              </div>
+              <div class="min-w-0">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-amber-300 text-[11px] font-semibold mb-2">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span id="lbl-hero-badge">केंद्र और राज्य की सत्यापित योजनाएं</span>
+              </div>
+              <h2 id="lbl-hero-title" class="text-xl sm:text-2xl font-extrabold leading-snug">अपनी उम्र, जाति और आय भरें — तुरंत अपनी पात्र योजनाएं जानें</h2>
+              <p id="lbl-hero-sub" class="text-xs sm:text-sm text-slate-300 mt-1.5">छात्रवृत्ति, किसान, महिला, श्रमिक, आवास व पेंशन योजनाओं के लिए सीधे आधिकारिक पोर्टल से आवेदन करें।</p>
+              </div>
+            </div>
+            <button id="btn-hero-check" class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm shadow-lg transition">
+              <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+              <span id="lbl-hero-cta">पात्रता जांचें</span>
+            </button>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 mt-4 pt-4 border-t border-white/10">
+            <div class="bg-white/5 rounded-xl p-2.5">
+              <p id="stat-total" class="text-lg sm:text-xl font-extrabold text-white">16</p>
+              <p id="lbl-stat-total" class="text-[11px] text-slate-300">कुल योजनाएं</p>
+            </div>
+            <div class="bg-white/5 rounded-xl p-2.5">
+              <p id="stat-eligible" class="text-lg sm:text-xl font-extrabold text-emerald-400">16</p>
+              <p id="lbl-stat-eligible" class="text-[11px] text-slate-300">पात्र योजनाएं</p>
+            </div>
+            <div class="bg-white/5 rounded-xl p-2.5">
+              <p id="stat-langs" class="text-lg sm:text-xl font-extrabold text-amber-300">12+</p>
+              <p id="lbl-stat-langs" class="text-[11px] text-slate-300">भारतीय भाषाएं</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Level Filter -->
+        <div class="flex flex-col sm:flex-row gap-2.5 mb-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="search-input" type="text" placeholder="योजना खोजें (जैसे: PM Kisan, Scholarship, Bihar, Pension)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+          <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer shrink-0 select-none">
+            <input id="toggle-eligible-only" type="checkbox" class="rounded text-orange-600 focus:ring-orange-500 w-4 h-4" />
+            <span id="lbl-eligible-only">केवल पात्र योजनाएं</span>
+          </label>
+        </div>
+
+        <!-- Category Chips (Scrollable) -->
+        <div id="category-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-4"></div>
+
+        <!-- Scheme Cards Grid -->
+        <div id="schemes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        <div id="schemes-empty" class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300">
+          <i data-lucide="search-x" class="w-10 h-10 text-slate-400 mx-auto mb-2"></i>
+          <p class="font-bold text-slate-700">कोई योजना नहीं मिली</p>
+          <p class="text-xs text-slate-500 mt-1">खोज शब्द बदलें या पात्रता फ़िल्टर रीसेट करें।</p>
+        </div>
+      </section>
+
+      <!-- VIEW 2: ELIGIBILITY CHECKER -->
+      <section id="view-eligibility" class="hidden fade-in">
+        <div class="max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-orange-600 to-amber-500 text-white p-5">
+            <h2 id="lbl-form-title" class="text-xl font-extrabold">योजना पात्रता चेकर (Eligibility Checker)</h2>
+            <p id="lbl-form-sub" class="text-xs text-orange-50 mt-1">सही जानकारी भरें ताकि आपको सटीक केंद्र और राज्य सरकारी योजनाएं मिल सकें।</p>
+          </div>
+
+          <form id="eligibility-form" class="p-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1" for="f-state">राज्य / केंद्र शासित प्रदेश (State)</label>
+                <select id="f-state" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                  <option value="Bihar" selected>Bihar (बिहार)</option>
+                  <option value="Uttar Pradesh">Uttar Pradesh (उत्तर प्रदेश)</option>
+                  <option value="Jharkhand">Jharkhand (झारखंड)</option>
+                  <option value="Madhya Pradesh">Madhya Pradesh (मध्य प्रदेश)</option>
+                  <option value="Maharashtra">Maharashtra (महाराष्ट्र)</option>
+                  <option value="Rajasthan">Rajasthan (राजस्थान)</option>
+                  <option value="West Bengal">West Bengal (पश्चिम बंगाल)</option>
+                  <option value="Gujarat">Gujarat (गुजरात)</option>
+                  <option value="Tamil Nadu">Tamil Nadu (तमिलनाडु)</option>
+                  <option value="Karnataka">Karnataka (कर्नाटक)</option>
+                  <option value="Telangana">Telangana (तेलंगाना)</option>
+                  <option value="Kerala">Kerala (केरल)</option>
+                  <option value="Odisha">Odisha (ओडिशा)</option>
+                  <option value="Punjab">Punjab (पंजाब)</option>
+                  <option value="Delhi">Delhi (दिल्ली)</option>
+                  <option value="Other">Other State / UT</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1" for="f-age">उम्र (Age in years)</label>
+                <input id="f-age" type="number" min="1" max="110" value="25" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1" for="f-gender">लिंग (Gender)</label>
+                <select id="f-gender" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                  <option value="male">Male (पुरुष)</option>
+                  <option value="female">Female (महिला)</option>
+                  <option value="other">Other (अन्य)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1" for="f-caste">जाति वर्ग (Caste Category)</label>
+                <select id="f-caste" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                  <option value="General">General (सामान्य)</option>
+                  <option value="OBC">OBC / BC (पिछड़ा वर्ग)</option>
+                  <option value="EBC">EBC (अत्यंत पिछड़ा वर्ग)</option>
+                  <option value="SC">SC (अनुसूचित जाति)</option>
+                  <option value="ST">ST (अनुसूचित जनजाति)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1" for="f-income">वार्षिक पारिवारिक आय ₹ (Annual Income)</label>
+                <select id="f-income" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                  <option value="100000">₹1,00,000 से कम (Below ₹1 Lakh)</option>
+                  <option value="180000" selected>₹1,00,000 – ₹1,80,000</option>
+                  <option value="250000">₹1,80,000 – ₹2,50,000</option>
+                  <option value="300000">₹2,50,000 – ₹3,00,000 (EWS)</option>
+                  <option value="600000">₹3,00,000 – ₹6,00,000 (LIG)</option>
+                  <option value="850000">₹6,00,000 – ₹9,00,000 (MIG)</option>
+                  <option value="1200000">₹9,00,000 से अधिक (Above ₹9 Lakh)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1" for="f-occupation">पेशा / स्थिति (Occupation)</label>
+                <select id="f-occupation" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                  <option value="student">Student (छात्र / छात्रा)</option>
+                  <option value="farmer" selected>Farmer (किसान)</option>
+                  <option value="labour">Labour / Unorganized Worker (श्रमिक)</option>
+                  <option value="artisan">Artisan / Self-Employed (कारीगर / स्वरोजगार)</option>
+                  <option value="homemaker">Homemaker / Woman Entrepreneur</option>
+                  <option value="salaried">Salaried / Govt Employee</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1" for="f-area">क्षेत्र (Area)</label>
+                <select id="f-area" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                  <option value="rural" selected>Rural (ग्रामीण)</option>
+                  <option value="urban">Urban (शहरी)</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col justify-center gap-2 pt-2">
+                <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <input id="f-bpl" type="checkbox" checked class="w-4 h-4 rounded text-orange-600 focus:ring-orange-500" />
+                  <span>BPL / राशन कार्ड धारक हैं?</span>
+                </label>
+                <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <input id="f-taxpayer" type="checkbox" class="w-4 h-4 rounded text-orange-600 focus:ring-orange-500" />
+                  <span>Income Tax Pay करते हैं?</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-3 border-t border-slate-100">
+              <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm shadow-sm transition">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span id="lbl-btn-find">मेरी पात्र योजनाएं देखें</span>
+              </button>
+              <button type="button" id="btn-reset-form" class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold text-sm transition">
+                रीसेट करें
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW 3: SAVED / APPLIED TRACKER -->
+      <section id="view-tracker" class="hidden fade-in">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 id="lbl-tracker-title" class="text-xl font-extrabold text-slate-900">मेरे सेव व आवेदन की गई योजनाएं</h2>
+            <p class="text-xs text-slate-500 mt-0.5">यहीं से अपनी आवेदन स्थिति ट्रैक करें और आधिकारिक पोर्टल खोलें।</p>
+          </div>
+        </div>
+        <div id="tracker-list" class="space-y-3"></div>
+        <div id="tracker-empty" class="text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300">
+          <i data-lucide="bookmark" class="w-10 h-10 text-slate-400 mx-auto mb-2"></i>
+          <p class="font-bold text-slate-700">अभी कोई योजना सेव नहीं है</p>
+          <p class="text-xs text-slate-500 mt-1">योजना कार्ड पर 'सेव करें' या 'आवेदन करें' दबाकर यहाँ ट्रैक करें।</p>
+          <button id="btn-go-schemes" class="mt-4 px-4 py-2 rounded-xl bg-orange-600 text-white text-xs font-bold hover:bg-orange-700 transition">योजनाएं देखें</button>
+        </div>
+      </section>
+
+      <!-- VIEW 4: ANDROID DEVELOPMENT PLAN -->
+      <section id="view-devplan" class="hidden fade-in space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-2">
+            <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <i data-lucide="smartphone" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">YojanaMitra — Complete Android App Development Plan</h2>
+              <p class="text-xs text-slate-500">Production-ready architecture for Play Store launch</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-sm font-bold text-slate-900 mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="layers" class="w-4 h-4 text-orange-600"></i> 1. Tech Stack
+              </h3>
+              <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                <li><strong>Android App:</strong> Kotlin + Jetpack Compose (Material 3)</li>
+                <li><strong>Architecture:</strong> MVVM + Clean Architecture + Hilt DI</li>
+                <li><strong>Offline Cache:</strong> Room DB + DataStore (rural low-internet support)</li>
+                <li><strong>Backend:</strong> Node.js/FastAPI + PostgreSQL (Rule Engine)</li>
+                <li><strong>Push Alerts:</strong> Firebase Cloud Messaging (deadline & new schemes)</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-sm font-bold text-slate-900 mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="languages" class="w-4 h-4 text-emerald-600"></i> 2. All 22 Indian Languages
+              </h3>
+              <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                <li>Android <code>res/values-xx/strings.xml</code> for static UI labels</li>
+                <li><strong>Bhashini API</strong> (Govt of India) for dynamic scheme translation + voice read-aloud (TTS) & voice search (STT)</li>
+                <li>Supports Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam, Urdu (RTL)</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-sm font-bold text-slate-900 mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="cpu" class="w-4 h-4 text-blue-600"></i> 3. Eligibility Engine & Direct Apply
+              </h3>
+              <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                <li>JSON-based Rules Matrix matching Age, Caste, Income, State, Occupation, Area & BPL status</li>
+                <li><strong>Direct Apply Flow:</strong> Chrome Custom Tabs / secure WebView opening official <code>.gov.in</code> portals with pre-filled document checklist</li>
+                <li><strong>DigiLocker Integration:</strong> OAuth 2.0 pull for Caste, Income, Aadhaar & Marksheets</li>
+                <li><strong>CSC / Vasudha Kendra Finder:</strong> Nearby help centers for offline biometric eKYC</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h3 class="text-sm font-bold text-slate-900 mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-4 h-4 text-purple-600"></i> 4. Security & Play Store Compliance
+              </h3>
+              <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                <li>Clear disclaimer: Official govt portals handle actual submission & payments</li>
+                <li>Encrypted local storage (Android Keystore) — no Aadhaar numbers stored in plain text</li>
+                <li>TLS 1.3 + Certificate Pinning for API calls</li>
+                <li>No misleading government affiliation branding in Play Store listing</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 12-Week Roadmap -->
+          <div class="mt-4 pt-4 border-t border-slate-200">
+            <h3 class="text-sm font-bold text-slate-900 mb-2.5">5. 12-Week Development Roadmap</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-orange-50 border border-orange-200">
+                <p class="font-bold text-orange-800">Weeks 1–2</p>
+                <p class="text-slate-700 mt-1">UI/UX Wireframes, Figma Design System, Scheme JSON Database (50+ top Central & State schemes)</p>
+              </div>
+              <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
+                <p class="font-bold text-blue-800">Weeks 3–6</p>
+                <p class="text-slate-700 mt-1">Compose UI, Eligibility Form, Rule Engine API, Bookmark & Application Status Tracker</p>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                <p class="font-bold text-emerald-800">Weeks 7–9</p>
+                <p class="text-slate-700 mt-1">Multi-language i18n, Bhashini Voice Search/TTS, Direct Portal Custom Tabs, Document Checklist</p>
+              </div>
+              <div class="p-3 rounded-xl bg-purple-50 border border-purple-200">
+                <p class="font-bold text-purple-800">Weeks 10–12</p>
+                <p class="text-slate-700 mt-1">QA Testing, Security Audit, Beta Release with real users, Google Play Store Launch</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- VIEW 5: YOJANAMITRA AI ASSISTANT -->
+      <section id="view-ai" class="hidden fade-in">
+        <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col" style="height: calc(100vh - 210px); min-height: 460px;">
+          <!-- AI Header -->
+          <div class="bg-gradient-to-r from-slate-900 via-orange-950 to-orange-900 text-white p-4 flex items-center justify-between gap-3 shrink-0">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-orange-400 to-amber-500 flex items-center justify-center shadow shrink-0">
+                <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <h2 class="text-base font-extrabold truncate">YojanaMitra AI</h2>
+                  <span id="ai-mode-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 shrink-0">Smart Assistant</span>
+                </div>
+                <p class="text-[11px] text-orange-100 truncate">Gemini API से जुड़ें या सीधे अपनी परेशानी लिखें</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="ai-key-toggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold inline-flex items-center gap-1 transition">
+                <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">Gemini API Key</span>
+              </button>
+              <button id="ai-reset-chat" type="button" aria-label="Reset Chat" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional Gemini API Key Drawer -->
+          <div id="ai-key-panel" class="hidden bg-amber-50 border-b border-amber-200 p-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+            <div class="flex-1 min-w-0">
+              <label for="ai-api-key" class="block text-[11px] font-bold text-amber-900 mb-0.5">अपनी Gemini API Key जोड़ें (लाइव Gemini 2.5 Flash जवाबों के लिए — केवल आपके ब्राउज़र में सेव रहती है)</label>
+              <input id="ai-api-key" type="password" placeholder="AIzaSy..." class="w-full px-3 py-1.5 rounded-lg border border-amber-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+              <button id="ai-save-key" type="button" class="px-3 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition">सेव करें</button>
+              <button id="ai-clear-key" type="button" class="px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-amber-900 text-xs font-semibold hover:bg-amber-100 transition">हटाएं</button>
+            </div>
+          </div>
+
+          <!-- Quick Problem Chips -->
+          <div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+            <span class="text-[10px] font-bold text-slate-500 shrink-0 mr-1">उदाहरण:</span>
+            <button type="button" data-prompt="मैं किसान हूँ, मुझे खेती और खाद के लिए पैसों की परेशानी है" class="ai-chip shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-orange-400 text-[11px] font-semibold text-slate-700 transition">किसान हूँ, पैसा चाहिए</button>
+            <button type="button" data-prompt="मैं बिहार का छात्र हूँ, पढ़ाई के लिए स्कॉलरशिप या लोन चाहिए" class="ai-chip shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-orange-400 text-[11px] font-semibold text-slate-700 transition">छात्र हूँ, स्कॉलरशिप</button>
+            <button type="button" data-prompt="मेरे पास पक्का घर नहीं है, आवास योजना कैसे मिलेगी?" class="ai-chip shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-orange-400 text-[11px] font-semibold text-slate-700 transition">पक्का घर नहीं है</button>
+            <button type="button" data-prompt="मैं मजदूर हूँ, बुढ़ापे में पेंशन और इलाज की समस्या है" class="ai-chip shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-orange-400 text-[11px] font-semibold text-slate-700 transition">मजदूर पेंशन व इलाज</button>
+            <button type="button" data-prompt="मैं गर्भवती महिला हूँ, मुझे सरकारी सहायता कैसे मिलेगी?" class="ai-chip shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-orange-400 text-[11px] font-semibold text-slate-700 transition">महिला / मातृ सहायता</button>
+          </div>
+
+          <!-- Chat Messages Area -->
+          <div id="ai-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/50"></div>
+
+          <!-- Chat Input Bar -->
+          <form id="ai-form" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
+            <input id="ai-input" type="text" placeholder="अपनी परेशानी लिखें (जैसे: मुझे पढ़ाई के लिए पैसे चाहिए)..." autocomplete="off" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            <button id="ai-send" type="submit" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition shrink-0">
+              <span>भेजें</span>
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Android Bottom Navigation Bar (Mobile) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 px-2 py-1.5 flex items-center justify-around shadow-lg">
+      <button data-nav="schemes" class="nav-btn flex flex-col items-center gap-0.5 flex-1 py-1 text-slate-500">
+        <div class="tab-pill px-4 py-1 rounded-full transition">
+          <i data-lucide="grid-2x2" class="w-5 h-5"></i>
+        </div>
+        <span class="nav-lbl-schemes text-[10px] font-bold">योजनाएं</span>
+      </button>
+      <button data-nav="eligibility" class="nav-btn flex flex-col items-center gap-0.5 flex-1 py-1 text-slate-500">
+        <div class="tab-pill px-4 py-1 rounded-full transition">
+          <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+        </div>
+        <span class="nav-lbl-eligibility text-[10px] font-bold">पात्रता</span>
+      </button>
+      <button data-nav="tracker" class="nav-btn flex flex-col items-center gap-0.5 flex-1 py-1 text-slate-500 relative">
+        <div class="tab-pill px-4 py-1 rounded-full transition relative">
+          <i data-lucide="bookmark-check" class="w-5 h-5"></i>
+          <span id="badge-tracker-mobile" class="absolute -top-0.5 right-1 px-1 min-w-[16px] h-4 rounded-full text-[9px] font-bold bg-orange-600 text-white flex items-center justify-center">0</span>
+        </div>
+        <span class="nav-lbl-tracker text-[10px] font-bold">आवेदन</span>
+      </button>
+      <button data-nav="ai" class="nav-btn flex flex-col items-center gap-0.5 flex-1 py-1 text-slate-500">
+        <div class="tab-pill px-3 py-1 rounded-full transition">
+          <i data-lucide="bot" class="w-5 h-5"></i>
+        </div>
+        <span class="text-[10px] font-bold">मित्र AI</span>
+      </button>
+      <button data-nav="devplan" class="nav-btn flex flex-col items-center gap-0.5 flex-1 py-1 text-slate-500">
+        <div class="tab-pill px-3 py-1 rounded-full transition">
+          <i data-lucide="smartphone" class="w-5 h-5"></i>
+        </div>
+        <span class="nav-lbl-devplan text-[10px] font-bold">प्लान</span>
+      </button>
+    </nav>
+
+    <!-- Scheme Detail & Direct Apply Modal -->
+    <div id="scheme-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden fade-in">
+        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-start justify-between gap-3">
+          <div>
+            <div id="modal-badges" class="flex flex-wrap gap-1.5 mb-1.5"></div>
+            <h3 id="modal-title" class="text-lg font-extrabold text-slate-900 leading-snug"></h3>
+            <p id="modal-ministry" class="text-xs text-slate-500 mt-0.5"></p>
+          </div>
+          <button id="modal-close" aria-label="Close modal" class="p-2 rounded-full hover:bg-slate-100 text-slate-500 transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-sm">
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+            <p class="text-[11px] font-extrabold uppercase tracking-wide text-emerald-800 mb-1">इस योजना में आपको क्या-क्या मिलेगा?</p>
+            <p id="modal-benefit" class="text-xs font-bold text-emerald-950 mb-2"></p>
+            <ul id="modal-what-list" class="space-y-1 text-xs text-emerald-900"></ul>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200">
+            <h4 class="text-[11px] font-extrabold uppercase tracking-wide text-blue-800 mb-1">यह योजना किसके लिए है?</h4>
+            <p id="modal-who-text" class="text-xs text-slate-800 leading-relaxed"></p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1.5">पात्रता मानदंड (Eligibility)</h4>
+            <p id="modal-elig-text" class="text-xs text-slate-700 leading-relaxed"></p>
+            <ul id="modal-reasons" class="mt-2 space-y-1 text-xs"></ul>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1.5">आवश्यक दस्तावेज़ (Documents Checklist)</h4>
+            <ul id="modal-docs" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-700"></ul>
+          </div>
+
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2">
+            <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5 text-amber-600"></i>
+            <span>आधिकारिक आवेदन सरकार के सुरक्षित पोर्टल पर पूरा होता है। नीचे दिए गए बटन से सीधा पोर्टल खोलें और आवेदन ट्रैक करने के लिए इसे 'आवेदित' चिह्नित करें।</span>
+          </div>
+        </div>
+
+        <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center gap-2.5">
+          <button id="modal-save-btn" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs font-bold hover:bg-slate-100 transition inline-flex items-center gap-1.5">
+            <i data-lucide="bookmark" class="w-4 h-4"></i>
+            <span>सेव करें</span>
+          </button>
+          <a id="modal-apply-link" href="https://pmkisan.gov.in/" target="_blank" rel="noopener noreferrer" class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition inline-flex items-center justify-center gap-1.5 shadow-sm">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>Approve & Open Website</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pre-Apply Approval & Document Checklist Modal -->
+    <div id="approval-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden fade-in">
+        <div class="p-4 sm:p-5 bg-gradient-to-r from-orange-600 to-amber-500 text-white flex items-start justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-bold mb-1">
+              <i data-lucide="shield-check" class="w-3 h-3"></i>
+              <span>आवेदन स्वीकृति व दस्तावेज़ जांच</span>
+            </div>
+            <h3 id="appr-title" class="text-base sm:text-lg font-extrabold leading-snug"></h3>
+            <p id="appr-url-display" class="text-[11px] text-orange-100 mt-0.5 break-all"></p>
+          </div>
+          <button id="appr-close" aria-label="Close approval modal" class="p-1.5 rounded-full hover:bg-white/20 text-white transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-sm">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-slate-700">कृपया आवेदन से पहले इन सभी आवश्यक चीज़ों की पुष्टि करें:</p>
+            <button id="appr-check-all" type="button" class="text-[11px] font-bold text-orange-600 hover:underline shrink-0 ml-2">सभी चुनें</button>
+          </div>
+
+          <div id="appr-checklist" class="space-y-2"></div>
+
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
+              <input id="appr-consent-info" type="checkbox" class="appr-check mt-0.5 w-4 h-4 rounded text-orange-600 focus:ring-orange-500 shrink-0" />
+              <span>मैं पुष्टि करता/करती हूँ कि मेरी भरी हुई जानकारी (उम्र, जाति, आय, राज्य) सही है और मेरे पास ऊपर दिए गए सभी दस्तावेज़ उपलब्ध हैं।</span>
+            </label>
+            <label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
+              <input id="appr-consent-redirect" type="checkbox" class="appr-check mt-0.5 w-4 h-4 rounded text-orange-600 focus:ring-orange-500 shrink-0" />
+              <span>मैं आधिकारिक सरकारी पोर्टल पर सुरक्षित रूप से आगे बढ़ने और आवेदन करने की स्वीकृति (Approve) देता/देती हूँ।</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="p-4 border-t border-slate-100 bg-slate-50 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <button id="appr-cancel" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-bold hover:bg-slate-100 transition">रद्द करें</button>
+          <a id="appr-proceed" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition inline-flex items-center justify-center gap-1.5 shadow-sm">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>Approve करें और वेबसाइट खोलें</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating YojanaMitra AI Button -->
+    <button id="ai-fab" type="button" aria-label="Open YojanaMitra AI" class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-orange-600 to-amber-500 text-white text-xs font-extrabold shadow-xl hover:scale-105 active:scale-95 transition">
+      <i data-lucide="bot" class="w-5 h-5"></i>
+      <span class="hidden sm:inline">YojanaMitra AI</span>
+    </button>
+
+    <!-- In-Page Toast -->
+    <div id="toast" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-lg fade-in"></div>
+  </div>
+
+  <script>
+    // ---------- TRANSLATIONS (12 Indian Languages Core UI) ----------
+    const TRANSLATIONS = {
+      hi: {
+        tagline: "सरकारी योजना पात्रता व आवेदन ऐप",
+        schemes: "योजनाएं",
+        eligibility: "पात्रता जांचें",
+        tracker: "मेरे आवेदन",
+        devplan: "डेवलपमेंट प्लान",
+        heroBadge: "केंद्र और राज्य की सत्यापित योजनाएं",
+        heroTitle: "अपनी उम्र, जाति और आय भरें — तुरंत अपनी पात्र योजनाएं जानें",
+        heroSub: "छात्रवृत्ति, किसान, महिला, श्रमिक, आवास व पेंशन योजनाओं के लिए सीधे आधिकारिक पोर्टल से आवेदन करें।",
+        heroCta: "पात्रता जांचें",
+        statTotal: "कुल योजनाएं",
+        statEligible: "पात्र योजनाएं",
+        statLangs: "भारतीय भाषाएं",
+        eligibleOnly: "केवल पात्र योजनाएं",
+        formTitle: "योजना पात्रता चेकर (Eligibility Checker)",
+        formSub: "सही जानकारी भरें ताकि आपको सटीक केंद्र और राज्य सरकारी योजनाएं मिल सकें।",
+        btnFind: "मेरी पात्र योजनाएं देखें",
+        trackerTitle: "मेरे सेव व आवेदन की गई योजनाएं",
+        searchPlaceholder: "योजना खोजें (जैसे: PM Kisan, Scholarship, Bihar, Pension)..."
+      },
+      en: {
+        tagline: "Govt Scheme Eligibility & Direct Apply App",
+        schemes: "Schemes",
+        eligibility: "Check Eligibility",
+        tracker: "My Applications",
+        devplan: "Dev Plan",
+        heroBadge: "Verified Central & State Schemes",
+        heroTitle: "Enter your age, caste & income — instantly find schemes you qualify for",
+        heroSub: "Discover scholarships, farmer, women, labour, housing & pension schemes and apply directly via official portals.",
+        heroCta: "Check Eligibility",
+        statTotal: "Total Schemes",
+        statEligible: "Eligible for You",
+        statLangs: "Indian Languages",
+        eligibleOnly: "Eligible Only",
+        formTitle: "Scheme Eligibility Checker",
+        formSub: "Fill your profile accurately to match Central and State Government schemes.",
+        btnFind: "Find My Eligible Schemes",
+        trackerTitle: "Saved & Applied Schemes",
+        searchPlaceholder: "Search schemes (e.g. PM Kisan, Scholarship, Bihar, Pension)..."
+      },
+      bn: {
+        tagline: "সরকারি প্রকল্প যোগ্যতা ও আবেদন অ্যাপ",
+        schemes: "প্রকল্পসমূহ",
+        eligibility: "যোগ্যতা যাচাই",
+        tracker: "আমার আবেদন",
+        devplan: "ডেভ প্ল্যান",
+        heroBadge: "কেন্দ্র ও রাজ্যের যাচাইকৃত প্রকল্প",
+        heroTitle: "বয়স, জাতি ও আয় লিখুন — আপনার উপযুক্ত সরকারি প্রকল্প জানুন",
+        heroSub: "ছাত্রবৃত্তি, কৃষক, মহিলা, শ্রমিক, আবাসন ও পেনশন প্রকল্পে সরাসরি আবেদন করুন।",
+        heroCta: "যোগ্যতা যাচাই",
+        statTotal: "মোট প্রকল্প",
+        statEligible: "যোগ্য প্রকল্প",
+        statLangs: "ভারতীয় ভাষা",
+        eligibleOnly: "শুধুমাত্র যোগ্য",
+        formTitle: "যোগ্যতা যাচাইকারী",
+        formSub: "সঠিক তথ্য দিয়ে আপনার জন্য উপযুক্ত প্রকল্প খুঁজুন।",
+        btnFind: "আমার যোগ্য প্রকল্প দেখুন",
+        trackerTitle: "সংরক্ষিত ও আবেদনকৃত প্রকল্প",
+        searchPlaceholder: "প্রকল্প খুঁজুন..."
+      },
+      te: {
+        tagline: "ప్రభుత్వ పథకాల అర్హత & దరఖాస్తు యాప్",
+        schemes: "పథకాలు",
+        eligibility: "అర్హత తనిఖీ",
+        tracker: "నా దరఖాస్తులు",
+        devplan: "డెవ్ ప్లాన్",
+        heroBadge: "కేంద్ర మరియు రాష్ట్ర ప్రభుత్వ పథకాలు",
+        heroTitle: "వయస్సు, కులం & ఆదాయం నమోదు చేసి అర్హమైన పథకాలను తెలుసుకోండి",
+        heroSub: "స్కాలర్‌షిప్, రైతు, మహిళా, కార్మిక, గృహ & పెన్షన్ పథకాలకు నేరుగా దరఖాస్తు చేయండి.",
+        heroCta: "అర్హత తనిఖీ",
+        statTotal: "మొత్తం పథకాలు",
+        statEligible: "అర్హమైనవి",
+        statLangs: "భారతీయ భాషలు",
+        eligibleOnly: "అర్హమైనవి మాత్రమే",
+        formTitle: "పథకం అర్హత చెకర్",
+        formSub: "మీ వివరాలను నమోదు చేసి సరైన పథకాలను కనుగొనండి.",
+        btnFind: "నా పథకాలను చూడండి",
+        trackerTitle: "సేవ్ చేసిన & దరఖాస్తు చేసిన పథకాలు",
+        searchPlaceholder: "పథకాన్ని వెతకండి..."
+      },
+      mr: {
+        tagline: "सरकारी योजना पात्रता व अर्ज ॲप",
+        schemes: "योजना",
+        eligibility: "पात्रता तपासा",
+        tracker: "माझे अर्ज",
+        devplan: "डेव्ह प्लॅन",
+        heroBadge: "केंद्र व राज्य सरकारच्या योजना",
+        heroTitle: "वय, जात व उत्पन्न भरा — तुमच्या पात्र योजना त्वरित जाणून घ्या",
+        heroSub: "शिष्यवृत्ती, शेतकरी, महिला, कामगार, घरकुल व पेन्शन योजनांसाठी थेट अर्ज करा.",
+        heroCta: "पात्रता तपासा",
+        statTotal: "एकूण योजना",
+        statEligible: "पात्र योजना",
+        statLangs: "भारतीय भाषा",
+        eligibleOnly: "फक्त पात्र",
+        formTitle: "योजना पात्रता तपासणी",
+        formSub: "अचूक माहिती भरून तुमच्यासाठी सर्वोत्तम योजना शोधा.",
+        btnFind: "पात्र योजना पहा",
+        trackerTitle: "सेव्ह आणि अर्ज केलेल्या योजना",
+        searchPlaceholder: "योजना शोधा..."
+      },
+      ta: {
+        tagline: "அரசு திட்ட தகுதி & விண்ணப்ப செயலி",
+        schemes: "திட்டங்கள்",
+        eligibility: "தகுதி சரிபார்",
+        tracker: "எனது விண்ணப்பம்",
+        devplan: "வளர்ச்சி திட்டம்",
+        heroBadge: "மத்திய மற்றும் மாநில அரசு திட்டங்கள்",
+        heroTitle: "வயது, சாதி & வருமானம் பதிவிட்டு தகுதியான திட்டங்களை அறிக",
+        heroSub: "கல்வி உதவித்தொகை, விவசாயி, மகளிர், தொழிலாளர், வீட்டுவசதி & ஓய்வூதியத் திட்டங்கள்.",
+        heroCta: "தகுதி சரிபார்",
+        statTotal: "மொத்த திட்டங்கள்",
+        statEligible: "தகுதியானவை",
+        statLangs: "இந்திய மொழிகள்",
+        eligibleOnly: "தகுதியானவை மட்டும்",
+        formTitle: "திட்ட தகுதி சரிபார்ப்பாளர்",
+        formSub: "சரியான விவரங்களை உள்ளிட்டு திட்டங்களை கண்டறியவும்.",
+        btnFind: "எனது திட்டங்களைக் காண்க",
+        trackerTitle: "சேமித்த & விண்ணப்பித்த திட்டங்கள்",
+        searchPlaceholder: "திட்டத்தைத் தேடு..."
+      },
+      gu: {
+        tagline: "સરકારી યોજના પાત્રતા અને અરજી એપ",
+        schemes: "યોજનાઓ",
+        eligibility: "પાત્રતા તપાસો",
+        tracker: "મારી અરજીઓ",
+        devplan: "ડેવ પ્લાન",
+        heroBadge: "કેન્દ્ર અને રાજ્યની સરકારી યોજનાઓ",
+        heroTitle: "ઉંમર, જાતિ અને આવક ભરો — તમારી પાત્ર યોજનાઓ તરત જાણો",
+        heroSub: "શિષ્યવૃત્તિ, ખેડૂત, મહિલા, શ્રમિક, આવાસ અને પેન્શન યોજનાઓ માટે અરજી કરો.",
+        heroCta: "પાત્રતા તપાસો",
+        statTotal: "કુલ યોજનાઓ",
+        statEligible: "પાત્ર યોજનાઓ",
+        statLangs: "ભારતીય ભાષાઓ",
+        eligibleOnly: "ફક્ત પાત્ર",
+        formTitle: "યોજના પાત્રતા ચેકર",
+        formSub: "સચોટ માહિતી ભરીને યોગ્ય યોજનાઓ મેળવો.",
+        btnFind: "પાત્ર યોજનાઓ જુઓ",
+        trackerTitle: "સેવ કરેલી અને અરજી કરેલી યોજનાઓ",
+        searchPlaceholder: "યોજના શોધો..."
+      },
+      ur: {
+        tagline: "سرکاری اسکیم اہلیت اور درخواست ایپ",
+        schemes: "اسکیمیں",
+        eligibility: "اہلیت چیک کریں",
+        tracker: "میری درخواستیں",
+        devplan: "ڈیو پلان",
+        heroBadge: "مرکزی اور ریاستی حکومت کی اسکیمیں",
+        heroTitle: "عمر، ذات اور آمدنی درج کریں — اپنی اہل اسکیمیں فوری جانیں",
+        heroSub: "اسکالرشپ، کسان، خواتین، مزدور، ہاؤسنگ اور پنشن اسکیموں کے لیے براہ راست درخواست دیں۔",
+        heroCta: "اہلیت چیک کریں",
+        statTotal: "کل اسکیمیں",
+        statEligible: "اہل اسکیمیں",
+        statLangs: "بھارتی زبانیں",
+        eligibleOnly: "صرف اہل",
+        formTitle: "اسکیم اہلیت چیکر",
+        formSub: "صحیح تفصیلات بھر کر اپنے لیے موزوں اسکیمیں تلاش کریں۔",
+        btnFind: "میری اہل اسکیمیں دیکھیں",
+        trackerTitle: "محفوظ اور درخواست شدہ اسکیمیں",
+        searchPlaceholder: "اسکیم تلاش کریں..."
+      },
+      kn: { tagline: "ಸರ್ಕಾರಿ ಯೋಜನೆ ಅರ್ಹತೆ ಮತ್ತು ಅರ್ಜಿ ಆಪ್", schemes: "ಯೋಜನೆಗಳು", eligibility: "ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ", tracker: "ನನ್ನ ಅರ್ಜಿಗಳು", devplan: "ಡೆವ್ ಪ್ಲಾನ್", heroBadge: "ಕೇಂದ್ರ ಮತ್ತು ರಾಜ್ಯ ಯೋಜನೆಗಳು", heroTitle: "ವಯಸ್ಸು, ಜಾತಿ ಮತ್ತು ಆದಾಯ ನಮೂದಿಸಿ ಅರ್ಹ ಯೋಜನೆಗಳನ್ನು ತಿಳಿಯಿರಿ", heroSub: "ವಿದ್ಯಾರ್ಥಿವೇತನ, ರೈತ, ಮಹಿಳಾ, ಕಾರ್ಮಿಕ, ವಸತಿ & ಪಿಂಚಣಿ ಯೋಜನೆಗಳು.", heroCta: "ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ", statTotal: "ಒಟ್ಟು ಯೋಜನೆಗಳು", statEligible: "ಅರ್ಹವಾದವು", statLangs: "ಭಾರತೀಯ ಭಾಷೆಗಳು", eligibleOnly: "ಅರ್ಹವಾದವು ಮಾತ್ರ", formTitle: "ಯೋಜನೆ ಅರ್ಹತೆ ಪರಿಶೀಲನೆ", formSub: "ನಿಖರ ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ.", btnFind: "ನನ್ನ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ", trackerTitle: "ಉಳಿಸಿದ & ಅರ್ಜಿ ಸಲ್ಲಿಸಿದ ಯೋಜನೆಗಳು", searchPlaceholder: "ಯೋಜನೆ ಹುಡುಕಿ..." },
+      ml: { tagline: "സർക്കാർ പദ്ധതി യോഗ്യത & അപേക്ഷ ആപ്പ്", schemes: "പദ്ധതികൾ", eligibility: "യോഗ്യത പരിശോധിക്കുക", tracker: "എന്റെ അപേക്ഷകൾ", devplan: "ഡെവ് പ്ലാൻ", heroBadge: "കേന്ദ്ര-സംസ്ഥാന സർക്കാർ പദ്ധതികൾ", heroTitle: "പ്രായം, ജാതി, വരുമാനം നൽകി നിങ്ങളുടെ യോഗ്യതയുള്ള പദ്ധതികൾ അറിയൂ", heroSub: "സ്കോളർഷിപ്പ്, കർഷക, വനിതാ, തൊഴിലാളി, ഭവന, പെൻഷൻ പദ്ധതികൾ.", heroCta: "യോഗ്യത പരിശോധിക്കുക", statTotal: "ആകെ പദ്ധതികൾ", statEligible: "യോഗ്യമായവ", statLangs: "ഇന്ത്യൻ ഭാഷകൾ", eligibleOnly: "യോഗ്യമായവ മാത്രം", formTitle: "പദ്ധതി യോഗ്യത പരിശോധന", formSub: "ശരിയായ വിവരങ്ങൾ നൽകുക.", btnFind: "എന്റെ പദ്ധതികൾ കാണുക", trackerTitle: "സേവ് ചെയ്തതും അപേക്ഷിച്ചതുമായ പദ്ധതികൾ", searchPlaceholder: "പദ്ധതി തിരയുക..." },
+      or: { tagline: "ସରକାରୀ ଯୋଜନା ଯୋଗ୍ୟତା ଓ ଆବେଦନ ଆପ୍", schemes: "ଯୋଜନାଗୁଡ଼ିକ", eligibility: "ଯୋଗ୍ୟତା ଯାଞ୍ଚ", tracker: "ମୋ ଆବେଦନ", devplan: "ଡେଭ୍ ପ୍ଲାନ୍", heroBadge: "କେନ୍ଦ୍ର ଓ ରାଜ୍ୟ ସରକାରୀ ଯୋଜନା", heroTitle: "ବୟସ, ଜାତି ଓ ଆୟ ଦେଇ ଆପଣଙ୍କ ଯୋଗ୍ୟ ଯୋଜନା ଜାଣନ୍ତୁ", heroSub: "ଛାତ୍ରବୃତ୍ତି, କୃଷକ, ମହିଳା, ଶ୍ରମିକ, ଆବାସ ଓ ପେନସନ ଯୋଜନା ।", heroCta: "ଯୋଗ୍ୟତା ଯାଞ୍ଚ", statTotal: "ମୋଟ ଯୋଜନା", statEligible: "ଯୋଗ୍ୟ ଯୋଜନା", statLangs: "ଭାରତୀୟ ଭାଷା", eligibleOnly: "କେବଳ ଯୋଗ୍ୟ", formTitle: "ଯୋଜନା ଯୋଗ୍ୟତା ଚେକର", formSub: "ସଠିକ ତଥ୍ୟ ଦିଅନ୍ତୁ ।", btnFind: "ମୋ ଯୋଗ୍ୟ ଯୋଜନା ଦେଖନ୍ତୁ", trackerTitle: "ସେଭ୍ ଓ ଆବେଦନ ଯୋଜନା", searchPlaceholder: "ଯୋଜନା ଖୋଜନ୍ତୁ..." },
+      pa: { tagline: "ਸਰਕਾਰੀ ਯੋਜਨਾ ਯੋਗਤਾ ਤੇ ਅਰਜ਼ੀ ਐਪ", schemes: "ਯੋਜਨਾਵਾਂ", eligibility: "ਯੋਗਤਾ ਜਾਂਚੋ", tracker: "ਮੇਰੀਆਂ ਅਰਜ਼ੀਆਂ", devplan: "ਡੈਵ ਪਲਾਨ", heroBadge: "ਕੇਂਦਰ ਅਤੇ ਰਾਜ ਦੀਆਂ ਯੋਜਨਾਵਾਂ", heroTitle: "ਉਮਰ, ਜਾਤੀ ਤੇ ਆਮਦਨ ਭਰੋ — ਆਪਣੀਆਂ ਯੋਗ ਯੋਜਨਾਵਾਂ ਜਾਣੋ", heroSub: "ਸਕਾਲਰਸ਼ਿਪ, ਕਿਸਾਨ, ਮਹਿਲਾ, ਮਜ਼ਦੂਰ, ਆਵਾਸ ਅਤੇ ਪੈਨਸ਼ਨ ਯੋਜਨਾਵਾਂ।", heroCta: "ਯੋਗਤਾ ਜਾਂਚੋ", statTotal: "ਕੁੱਲ ਯੋਜਨਾਵਾਂ", statEligible: "ਯੋਗ ਯੋਜਨਾਵਾਂ", statLangs: "ਭਾਰਤੀ ਭਾਸ਼ਾਵਾਂ", eligibleOnly: "ਸਿਰਫ਼ ਯੋਗ", formTitle: "ਯੋਜਨਾ ਯੋਗਤਾ ਚੈੱਕਰ", formSub: "ਸਹੀ ਜਾਣਕਾਰੀ ਭਰੋ।", btnFind: "ਮੇਰੀਆਂ ਯੋਗ ਯੋਜਨਾਵਾਂ ਵੇਖੋ", trackerTitle: "ਸੇਵ ਤੇ ਅਰਜ਼ੀ ਕੀਤੀਆਂ ਯੋਜਨਾਵਾਂ", searchPlaceholder: "ਯੋਜਨਾ ਖੋਜੋ..." }
+    };
+
+    // ---------- CATEGORIES ----------
+    const CATEGORIES = [
+      { id: "all", label: "सभी योजनाएं", icon: "layout-grid" },
+      { id: "central", label: "Central Govt", icon: "landmark" },
+      { id: "state", label: "State Govt", icon: "map-pin" },
+      { id: "caste", label: "Caste-Based", icon: "users" },
+      { id: "income", label: "Income-Based", icon: "indian-rupee" },
+      { id: "scholarship", label: "Student Scholarship", icon: "graduation-cap" },
+      { id: "farmer", label: "Farmer Schemes", icon: "sprout" },
+      { id: "women", label: "Women Welfare", icon: "heart-handshake" },
+      { id: "labour", label: "Labour Welfare", icon: "hard-hat" },
+      { id: "housing_pension", label: "Housing & Pension", icon: "home" }
+    ];
+
+    // ---------- GROUNDED VERIFIED SCHEMES DATASET ----------
+    const SCHEMES = [
+      {
+        id: "pm-kisan",
+        whoIsItFor: "सभी छोटे, सीमांत और बड़े भूमिधारक किसान परिवार (पति, पत्नी व नाबालिग बच्चे) जिनके नाम खेती योग्य ज़मीन दर्ज है।",
+        whatYouGet: ["₹6,000 प्रति वर्ष नकद आर्थिक सहायता", "₹2,000 की 3 किस्तें (हर 4 महीने में)", "बिना बिचौलिये सीधा DBT बैंक ट्रांसफर"],
+        name: "PM-KISAN Samman Nidhi",
+        nameHi: "पीएम-किसान सम्मान निधि",
+        level: "Central",
+        ministry: "Dept. of Agriculture & Farmers Welfare",
+        categories: ["central", "farmer", "income"],
+        benefit: "₹6,000 प्रति वर्ष (₹2,000 की 3 किस्तों में सीधे बैंक खाते में)",
+        eligibilityText: "खेती योग्य ज़मीन वाले किसान परिवार। इनकम टैक्स देने वाले और सरकारी कर्मचारी (Group D/Class IV को छोड़कर) पात्र नहीं हैं।",
+        docs: ["Aadhaar Card", "Land Records (Khatauni/7/12)", "Aadhaar-linked Bank Account", "Mobile Number (OTP/eKYC)"],
+        applyUrl: "https://pmkisan.gov.in/",
+        check: (p) => {
+          const ok = p.occupation === "farmer" && !p.taxpayer;
+          const reasons = [];
+          if (p.occupation === "farmer") reasons.push({ ok: true, text: "किसान पेशा (Farmer) पात्र है" });
+          else reasons.push({ ok: false, text: "केवल भूमिधारक किसान परिवारों के लिए" });
+          if (!p.taxpayer) reasons.push({ ok: true, text: "Non-Income Tax Payer स्थिति मान्य है" });
+          else reasons.push({ ok: false, text: "Income Tax देने वाले पात्र नहीं हैं" });
+          return { eligible: ok, reasons };
+        }
+      },
+      {
+        id: "pmfby",
+        whoIsItFor: "अधिसूचित क्षेत्रों में फसल उगाने वाले सभी किसान (ऋणी व गैर-ऋणी दोनों)।",
+        whatYouGet: ["प्राकृतिक आपदा (सूखा, बाढ़, ओलावृष्टि) से फसल नुकसान पर बीमा दावा", "न्यूनतम प्रीमियम: खरीफ 2%, रबी 1.5%, वाणिज्यिक 5%", "बुआई विफलता व कटाई के बाद के नुकसान का भी कवर"],
+        name: "PM Fasal Bima Yojana (PMFBY)",
+        nameHi: "प्रधानमंत्री फसल बीमा योजना",
+        level: "Central",
+        ministry: "Ministry of Agriculture & Farmers Welfare",
+        categories: ["central", "farmer"],
+        benefit: "फसल नुकसान पर बीमा सुरक्षा — किसान को केवल 2% (खरीफ), 1.5% (रबी) और 5% (वाणिज्यिक) प्रीमियम",
+        eligibilityText: "अधिसूचित फसलों की खेती करने वाले सभी किसान (ऋणी और गैर-ऋणी)। नामांकन के लिए आधार अनिवार्य है।",
+        docs: ["Aadhaar Card", "Land Survey / Khatauni No.", "Crop Sowing Details", "Bank Passbook"],
+        applyUrl: "https://pmfby.gov.in/",
+        check: (p) => {
+          const ok = p.occupation === "farmer";
+          return {
+            eligible: ok,
+            reasons: [{ ok, text: ok ? "फसल बीमा के लिए किसान श्रेणी पात्र है" : "केवल फसल उगाने वाले किसानों के लिए" }]
+          };
+        }
+      },
+      {
+        id: "pm-kisan-maandhan",
+        whoIsItFor: "18 से 40 वर्ष की उम्र के छोटे और सीमांत किसान जिनके पास 2 हेक्टेयर तक खेती योग्य ज़मीन है।",
+        whatYouGet: ["60 वर्ष के बाद ₹3,000 प्रति माह गारंटीड पेंशन", "सरकार की ओर से बराबर का योगदान", "किसान की मृत्यु पर जीवनसाथी को 50% (₹1,500) पारिवारिक पेंशन"],
+        name: "PM Kisan Maandhan Yojana",
+        nameHi: "पीएम किसान मानधन पेंशन योजना",
+        level: "Central",
+        ministry: "Ministry of Agriculture & Farmers Welfare",
+        categories: ["central", "farmer", "housing_pension"],
+        benefit: "60 वर्ष की आयु के बाद ₹3,000 प्रति माह सुनिश्चित पेंशन",
+        eligibilityText: "18 से 40 वर्ष की आयु के छोटे एवं सीमांत किसान जिनके पास 2 हेक्टेयर तक खेती योग्य भूमि है।",
+        docs: ["Aadhaar Card", "Land Records", "Savings Bank Account", "Mobile Number"],
+        applyUrl: "https://pmkisan.gov.in/",
+        check: (p) => {
+          const ageOk = p.age >= 18 && p.age <= 40;
+          const occOk = p.occupation === "farmer";
+          return {
+            eligible: ageOk && occOk,
+            reasons: [
+              { ok: ageOk, text: ageOk ? `आपकी उम्र (${p.age}) 18–40 वर्ष की सीमा में है` : `प्रवेश आयु 18–40 वर्ष है (आपकी: ${p.age})` },
+              { ok: occOk, text: occOk ? "किसान पेशा पात्र है" : "यह योजना किसानों के लिए है" }
+            ]
+          };
+        }
+      },
+      {
+        id: "ayushman-pmjay",
+        whoIsItFor: "SECC/BPL परिवार, SC/ST परिवार, भूमिहीन दिहाड़ी मजदूर, असंगठित श्रमिक और ₹5 लाख तक वार्षिक आय वाले पात्र परिवार।",
+        whatYouGet: ["प्रति परिवार प्रति वर्ष ₹5 लाख तक मुफ्त कैशलेस इलाज", "देशभर के सूचीबद्ध सरकारी व निजी अस्पतालों में भर्ती सुविधा", "पुरानी बीमारियों का पहले दिन से कवर, परिवार के सदस्यों की कोई सीमा नहीं"],
+        name: "Ayushman Bharat (AB-PMJAY)",
+        nameHi: "आयुष्मान भारत - प्रधानमंत्री जन आरोग्य योजना",
+        level: "Central",
+        ministry: "Ministry of Health & Family Welfare",
+        categories: ["central", "income", "caste", "labour"],
+        benefit: "प्रति परिवार प्रति वर्ष ₹5 लाख तक का निःशुल्क कैशलेस अस्पताल इलाज",
+        eligibilityText: "SECC/BPL परिवार, SC/ST परिवार, असंगठित श्रमिक और पात्र निम्न-आय वाले परिवार (वार्षिक आय ₹5 लाख तक)।",
+        docs: ["Aadhaar Card / ID Proof", "Ration Card / HHD Number", "Caste Certificate (if applicable)", "Income / BPL Proof"],
+        applyUrl: "https://beneficiary.nha.gov.in/",
+        check: (p) => {
+          const lowInc = p.income <= 500000;
+          const special = p.bpl || p.caste === "SC" || p.caste === "ST" || p.occupation === "labour";
+          const ok = lowInc && special;
+          return {
+            eligible: ok,
+            reasons: [
+              { ok: lowInc, text: lowInc ? "वार्षिक आय ₹5 लाख के अंदर है" : "वार्षिक आय ₹5 लाख से अधिक है" },
+              { ok: special, text: special ? "BPL / SC-ST / श्रमिक श्रेणी से पात्र" : "SECC, BPL, SC/ST या असंगठित श्रमिक प्राथमिकता" }
+            ]
+          };
+        }
+      },
+      {
+        id: "pmay-g",
+        whoIsItFor: "ग्रामीण क्षेत्रों के बेघर परिवार, कच्चे घर में रहने वाले BPL परिवार व अस्थायी दिहाड़ी श्रमिक।",
+        whatYouGet: ["पक्का घर बनाने हेतु ₹1.20 लाख (मैदानी क्षेत्र) सहायता", "पहाड़ी/दुर्गम क्षेत्रों में ₹1.30 लाख की सहायता", "सीधे बैंक खाते में किस्तों द्वारा भुगतान"],
+        name: "PM Awas Yojana – Gramin (PMAY-G)",
+        nameHi: "प्रधानमंत्री आवास योजना (ग्रामीण)",
+        level: "Central",
+        ministry: "Ministry of Rural Development",
+        categories: ["central", "housing_pension", "income", "labour"],
+        benefit: "पक्का घर बनाने के लिए ₹1.20 लाख (मैदानी क्षेत्र) / ₹1.30 लाख (पहाड़ी क्षेत्र) सहायता",
+        eligibilityText: "ग्रामीण बेघर/कच्चा मकान वाले BPL परिवार, बिना स्थायी नौकरी वाले श्रमिक।",
+        docs: ["Aadhaar Card", "Bank Account Details", "BPL / Ration Card", "Land / Residence Proof"],
+        applyUrl: "https://eshram.gov.in/Schemes",
+        check: (p) => {
+          const ok = p.area === "rural" && (p.bpl || p.income <= 250000 || p.occupation === "labour");
+          return {
+            eligible: ok,
+            reasons: [
+              { ok: p.area === "rural", text: p.area === "rural" ? "ग्रामीण (Rural) क्षेत्र लागू है" : "केवल ग्रामीण क्षेत्रों के लिए (शहरी हेतु PMAY-U देखें)" },
+              { ok: p.bpl || p.income <= 250000, text: (p.bpl || p.income <= 250000) ? "BPL / निम्न-आय मानदंड पूरा" : "BPL या निम्न आय परिवारों के लिए" }
+            ]
+          };
+        }
+      },
+      {
+        id: "pmay-u",
+        whoIsItFor: "शहरी क्षेत्रों के EWS (₹3 लाख तक), LIG (₹6 लाख तक) और MIG (₹9 लाख तक वार्षिक आय) परिवार।",
+        whatYouGet: ["किफायती पक्का मकान बनाने या खरीदने हेतु सहायता", "पात्र ऋण पर ब्याज सब्सिडी का लाभ", "शहरी कामगारों व गरीबों के लिए सुरक्षित आवास विकल्प"],
+        name: "PM Awas Yojana – Urban 2.0 (PMAY-U)",
+        nameHi: "प्रधानमंत्री आवास योजना (शहरी 2.0)",
+        level: "Central",
+        ministry: "Ministry of Housing & Urban Affairs",
+        categories: ["central", "housing_pension", "income"],
+        benefit: "EWS/LIG/MIG परिवारों के लिए किफायती पक्का घर और ब्याज सब्सिडी",
+        eligibilityText: "शहरी परिवार जिनकी वार्षिक आय EWS (₹3 लाख तक), LIG (₹6 लाख तक) या MIG (₹9 लाख तक) है।",
+        docs: ["Aadhaar Card", "Income Certificate", "Urban Residence Proof", "Bank Account Details"],
+        applyUrl: "https://pmay-urban.gov.in/",
+        check: (p) => {
+          const ok = p.area === "urban" && p.income <= 900000;
+          return {
+            eligible: ok,
+            reasons: [
+              { ok: p.area === "urban", text: p.area === "urban" ? "शहरी (Urban) क्षेत्र लागू है" : "केवल शहरी क्षेत्रों के लिए (ग्रामीण हेतु PMAY-G देखें)" },
+              { ok: p.income <= 900000, text: p.income <= 900000 ? "आय EWS/LIG/MIG सीमा (₹9 लाख तक) में है" : "वार्षिक आय ₹9 लाख से अधिक है" }
+            ]
+          };
+        }
+      },
+      {
+        id: "nsp-scholarship",
+        whoIsItFor: "स्कूल से कॉलेज/उच्च शिक्षा तक के SC, ST, OBC, EWS, अल्पसंख्यक और मेधावी भारतीय छात्र।",
+        whatYouGet: ["ट्यूशन फीस व पढ़ाई के खर्च के लिए सीधी छात्रवृत्ति", "Aadhaar से One Time Registration (OTR) की सुविधा", "हर साल दोबारा रजिस्ट्रेशन की झंझट से मुक्ति"],
+        name: "National Scholarship Portal (NSP)",
+        nameHi: "राष्ट्रीय छात्रवृत्ति पोर्टल (NSP)",
+        level: "Central",
+        ministry: "Ministry of Electronics & IT / Education",
+        categories: ["central", "scholarship", "caste", "income"],
+        benefit: "प्री-मैट्रिक, पोस्ट-मैट्रिक और उच्च शिक्षा छात्रवृत्ति (OTR आधारित एकल पंजीकरण)",
+        eligibilityText: "भारत भर के पात्र छात्र (SC/ST/OBC/EWS/अल्पसंख्यक व मेधावी छात्र)। Aadhaar से One Time Registration (OTR) आवश्यक है।",
+        docs: ["Aadhaar Card (for OTR)", "Caste Certificate", "Income Certificate", "Previous Marksheet", "Bank Passbook"],
+        applyUrl: "https://scholarships.gov.in/",
+        check: (p) => {
+          const ok = p.occupation === "student" && p.income <= 600000;
+          return {
+            eligible: ok,
+            reasons: [
+              { ok: p.occupation === "student", text: p.occupation === "student" ? "छात्र (Student) स्थिति पात्र है" : "यह पोर्टल छात्रों की छात्रवृत्ति के लिए है" },
+              { ok: p.income <= 600000, text: p.income <= 600000 ? "आय छात्रवृत्ति सीमा के अनुकूल है" : "अधिकांश छात्रवृत्तियों के लिए आय सीमा कम होती है" }
+            ]
+          };
+        }
+      },
+      {
+        id: "eshram",
+        whoIsItFor: "16 वर्ष या उससे अधिक आयु के असंगठित क्षेत्र के श्रमिक (मजदूर, रिक्शा चालक, बढ़ई, दर्ज़ी, घरेलू कामगार आदि) जो EPFO/ESIC में नहीं हैं।",
+        whatYouGet: ["देशव्यापी UAN आधारित ई-श्रम पहचान कार्ड", "NCS पोर्टल से रोजगार व Skill India से मुफ्त प्रशिक्षण", "PM-SYM पेंशन और myScheme योजनाओं से सीधा जुड़ाव"],
+        name: "e-Shram Card (Unorganized Workers)",
+        nameHi: "ई-श्रम कार्ड योजना",
+        level: "Central",
+        ministry: "Ministry of Labour & Employment",
+        categories: ["central", "labour"],
+        benefit: "UAN पहचान कार्ड, NCS रोजगार, Skill India प्रशिक्षण और सामाजिक सुरक्षा योजनाओं का सीधा लाभ",
+        eligibilityText: "न्यूनतम 16 वर्ष की आयु के असंगठित क्षेत्र के श्रमिक जो EPFO/ESIC के सक्रिय सदस्य नहीं हैं।",
+        docs: ["Aadhaar Card", "Aadhaar-linked Mobile Number", "Bank Account Details"],
+        applyUrl: "https://register.eshram.gov.in/index.html",
+        check: (p) => {
+          const ageOk = p.age >= 16;
+          const workOk = p.occupation === "labour" || p.occupation === "artisan" || p.occupation === "farmer";
+          return {
+            eligible: ageOk && workOk && !p.taxpayer,
+            reasons: [
+              { ok: ageOk, text: ageOk ? "न्यूनतम आयु 16 वर्ष पूर्ण है" : "न्यूनतम आयु 16 वर्ष होनी चाहिए" },
+              { ok: workOk, text: workOk ? "असंगठित श्रमिक / कारीगर / किसान श्रेणी पात्र" : "EPFO/ESIC/संगठित वेतनभोगी पात्र नहीं हैं" }
+            ]
+          };
+        }
+      },
+      {
+        id: "pmsym",
+        whoIsItFor: "18–40 वर्ष के असंगठित श्रमिक जिनकी मासिक आय ₹15,000 से कम है और EPFO/ESIC/NPS सदस्य नहीं हैं।",
+        whatYouGet: ["60 वर्ष की आयु के बाद ₹3,000 प्रति माह सुनिश्चित पेंशन", "पति-पत्नी दोनों जुड़ें तो संयुक्त ₹6,000/माह पेंशन", "श्रमिक के योगदान का 50% हिस्सा भारत सरकार देती है"],
+        name: "PM Shram Yogi Maan-Dhan (PM-SYM)",
+        nameHi: "पीएम श्रम योगी मानधन पेंशन योजना",
+        level: "Central",
+        ministry: "Ministry of Labour & Employment",
+        categories: ["central", "labour", "housing_pension", "income"],
+        benefit: "60 वर्ष की आयु के बाद ₹3,000 प्रति माह सुनिश्चित पेंशन (पति-पत्नी दोनों पर ₹6,000)",
+        eligibilityText: "18–40 वर्ष के असंगठित श्रमिक जिनकी मासिक आय ₹15,000 (₹1.80 लाख/वर्ष) से कम है और EPFO/ESIC/NPS सदस्य नहीं हैं।",
+        docs: ["Aadhaar Card", "e-Shram UAN (optional)", "Savings Bank / Jan Dhan Account"],
+        applyUrl: "https://eshram.gov.in/Schemes",
+        check: (p) => {
+          const ageOk = p.age >= 18 && p.age <= 40;
+          const incOk = p.income <= 180000;
+          const occOk = p.occupation === "labour" || p.occupation === "artisan";
+          return {
+            eligible: ageOk && incOk && occOk,
+            reasons: [
+              { ok: ageOk, text: ageOk ? `उम्र (${p.age}) 18–40 वर्ष के बीच है` : `प्रवेश आयु 18–40 वर्ष है (आपकी: ${p.age})` },
+              { ok: incOk, text: incOk ? "आय ₹15,000/माह (₹1.8L/वर्ष) की सीमा में है" : "मासिक आय ₹15,000 से अधिक है" },
+              { ok: occOk, text: occOk ? "असंगठित श्रमिक श्रेणी पात्र" : "केवल असंगठित श्रमिकों के लिए" }
+            ]
+          };
+        }
+      },
+      {
+        id: "apy",
+        whoIsItFor: "18 से 40 वर्ष के वे सभी भारतीय नागरिक जिनका बचत बैंक खाता है और जो Income Tax दाता नहीं हैं।",
+        whatYouGet: ["60 वर्ष के बाद ₹1,000 से ₹5,000 प्रति माह गारंटीड पेंशन", "जीवनसाथी को आजीवन पेंशन सुरक्षा", "दोनों की मृत्यु पर नॉमिनी को जमा पेंशन राशि की वापसी"],
+        name: "Atal Pension Yojana (APY)",
+        nameHi: "अटल पेंशन योजना (APY)",
+        level: "Central",
+        ministry: "Dept. of Financial Services / PFRDA",
+        categories: ["central", "housing_pension"],
+        benefit: "60 वर्ष की आयु के बाद ₹1,000 से ₹5,000 प्रति माह गारंटीड पेंशन",
+        eligibilityText: "18–40 वर्ष के भारतीय नागरिक जिनका बचत बैंक खाता है और जो इनकम टैक्स दाता नहीं हैं (1 अक्टूबर 2022 से लागू)।",
+        docs: ["Aadhaar Card", "Savings Bank Account", "Mobile Number", "Nominee Details"],
+        applyUrl: "https://www.indiapost.gov.in/insurance-services/apy",
+        check: (p) => {
+          const ageOk = p.age >= 18 && p.age <= 40;
+          const taxOk = !p.taxpayer;
+          return {
+            eligible: ageOk && taxOk,
+            reasons: [
+              { ok: ageOk, text: ageOk ? `आयु (${p.age}) 18–40 वर्ष के बीच है` : `प्रवेश आयु 18–40 वर्ष है (आपकी: ${p.age})` },
+              { ok: taxOk, text: taxOk ? "Non-Income Tax Payer स्थिति मान्य है" : "1 अक्टूबर 2022 से Income Tax दाता पात्र नहीं हैं" }
+            ]
+          };
+        }
+      },
+      {
+        id: "pm-vishwakarma",
+        whoIsItFor: "18+ वर्ष के पारंपरिक कारीगर व शिल्पकार (बढ़ई, लोहार, सुनार, कुम्हार, मोची, दर्ज़ी, नाई आदि)।",
+        whatYouGet: ["डिजिटल प्रमाणपत्र और PM विश्वकर्मा पहचान कार्ड", "₹1 लाख (पहली किस्त) व ₹2 लाख (दूसरी किस्त) बिना गारंटी लोन मात्र 5% ब्याज पर", "प्रशिक्षण के दौरान ₹500 प्रति दिन भत्ता (Stipend)"],
+        name: "PM Vishwakarma Scheme",
+        nameHi: "पीएम विश्वकर्मा योजना",
+        level: "Central",
+        ministry: "Ministry of MSME",
+        categories: ["central", "labour", "caste"],
+        benefit: "₹1 लाख + ₹2 लाख तक बिना गारंटी लोन (5% ब्याज पर), ₹500/दिन प्रशिक्षण भत्ता व डिजिटल आईडी",
+        eligibilityText: "पारंपरिक हाथ व औज़ार से काम करने वाले 18+ वर्ष के कारीगर/शिल्पकार (बढ़ई, लोहार, कुम्हार, दर्ज़ी, नाई आदि)।",
+        docs: ["Aadhaar Card", "Ration Card", "Bank Account Details", "Mobile Number"],
+        applyUrl: "https://www.myscheme.gov.in/schemes/pmv",
+        check: (p) => {
+          const ok = p.age >= 18 && (p.occupation === "artisan" || p.occupation === "labour");
+          return {
+            eligible: ok,
+            reasons: [
+              { ok: p.age >= 18, text: p.age >= 18 ? "आयु 18 वर्ष या अधिक है" : "न्यूनतम आयु 18 वर्ष आवश्यक है" },
+              { ok: (p.occupation === "artisan" || p.occupation === "labour"), text: (p.occupation === "artisan" || p.occupation === "labour") ? "कारीगर / स्वरोजगार / श्रमिक श्रेणी लागू" : "केवल पारंपरिक कारीगरों और शिल्पकारों के लिए" }
+            ]
+          };
+        }
+      },
+      {
+        id: "stand-up-india",
+        whoIsItFor: "18 वर्ष से अधिक उम्र के SC/ST और/या महिला उद्यमी जो अपना पहला नया व्यवसाय (Greenfield Enterprise) शुरू करना चाहते हैं।",
+        whatYouGet: ["मैन्युफैक्चरिंग, सर्विस या ट्रेडिंग सेक्टर के लिए बैंक ऋण", "प्रशिक्षण व बिजनेस प्लान में हैंडहोल्डिंग सहायता", "SC/ST और महिला उद्यमियों के लिए आसान पहुंच"],
+        name: "Stand-Up India Scheme",
+        nameHi: "स्टैंड-अप इंडिया योजना",
+        level: "Central",
+        ministry: "Ministry of Finance",
+        categories: ["central", "caste", "women"],
+        benefit: "नए व्यवसाय (Greenfield Enterprise) के लिए बैंक से आसान व्यवसाय ऋण",
+        eligibilityText: "18 वर्ष से अधिक उम्र के SC/ST और/या महिला उद्यमी (मैन्युफैक्चरिंग, सर्विस या ट्रेडिंग सेक्टर)।",
+        docs: ["Aadhaar / ID Proof", "Caste Certificate (for SC/ST)", "Business Plan / Project Report", "Bank Account Statement"],
+        applyUrl: "https://socialwelfare.vikaspedia.in/viewcontent/social-welfare/scheduled-caste-welfare-1/stand-up-india-scheme?lgn=en",
+        check: (p) => {
+          const catOk = p.caste === "SC" || p.caste === "ST" || p.gender === "female";
+          const ok = p.age >= 18 && catOk;
+          return {
+            eligible: ok,
+            reasons: [
+              { ok: p.age >= 18, text: p.age >= 18 ? "आयु 18+ वर्ष है" : "न्यूनतम आयु 18 वर्ष आवश्यक" },
+              { ok: catOk, text: catOk ? "SC/ST या महिला उद्यमी श्रेणी पात्र" : "केवल SC/ST और महिला उद्यमियों के लिए" }
+            ]
+          };
+        }
+      },
+      {
+        id: "pmmvy",
+        whoIsItFor: "गर्भवती और धात्री महिलाएं (SC/ST, BPL, e-Shram, PMJAY, दिव्यांग, किसान या ₹8 लाख से कम पारिवारिक आय वाली)।",
+        whatYouGet: ["पहले बच्चे पर ₹5,000 नकद सहायता (₹3,000 + ₹2,000 किस्तों में)", "दूसरी संतान लड़की होने पर ₹6,000 एकमुश्त सहायता", "प्रसव से पहले व बाद में आराम व पोषण के लिए सीधी DBT राशि"],
+        name: "PM Matru Vandana Yojana (PMMVY 2.0)",
+        nameHi: "प्रधानमंत्री मातृ वंदना योजना",
+        level: "Central",
+        ministry: "Ministry of Women & Child Development",
+        categories: ["central", "women", "income", "caste"],
+        benefit: "पहले बच्चे पर ₹5,000 (2 किस्तें) और दूसरी बच्ची होने पर ₹6,000 (एकमुश्त)",
+        eligibilityText: "गर्भवती एवं धात्री महिलाएं (आय < ₹8 लाख, SC/ST, BPL, e-Shram, PMJAY, दिव्यांग या किसान)।",
+        docs: ["Aadhaar Card", "MCP Card / Pregnancy Registration", "Bank Account (DBT enabled)", "Caste / Income / BPL Proof"],
+        applyUrl: "https://pmmvy.wcd.gov.in",
+        check: (p) => {
+          const genOk = p.gender === "female";
+          const incOk = p.income < 850000 || p.caste === "SC" || p.caste === "ST" || p.bpl;
+          const ok = genOk && p.age >= 18 && p.age <= 55 && incOk;
+          return {
+            eligible: ok,
+            reasons: [
+              { ok: genOk, text: genOk ? "महिला श्रेणी लागू है" : "केवल गर्भवती एवं धात्री महिलाओं के लिए" },
+              { ok: incOk, text: incOk ? "आय ₹8 लाख से कम / पात्र श्रेणी" : "पारिवारिक आय ₹8 लाख से कम होनी चाहिए" }
+            ]
+          };
+        }
+      },
+      {
+        id: "pmjjby-pmsby",
+        whoIsItFor: "आधार-लिंक्ड बचत या जन धन बैंक खाता रखने वाले 18–50 वर्ष (PMJJBY) व 18–70 वर्ष (PMSBY) के नागरिक।",
+        whatYouGet: ["PMJJBY: किसी भी कारण मृत्यु पर ₹2 लाख जीवन बीमा (₹436/वर्ष प्रीमियम)", "PMSBY: दुर्घटना मृत्यु/पूर्ण विकलांगता पर ₹2 लाख बीमा (₹20/वर्ष प्रीमियम)", "आंशिक विकलांगता पर ₹1 लाख सुरक्षा कवर"],
+        name: "PMJJBY & PMSBY Insurance",
+        nameHi: "पीएम जीवन ज्योति और सुरक्षा बीमा योजना",
+        level: "Central",
+        ministry: "Dept. of Financial Services",
+        categories: ["central", "housing_pension"],
+        benefit: "PMJJBY: ₹436/वर्ष में ₹2 लाख जीवन बीमा | PMSBY: ₹20/वर्ष में ₹2 लाख दुर्घटना बीमा",
+        eligibilityText: "PMJJBY (18–50 वर्ष) और PMSBY (18–70 वर्ष) — आधार से जुड़ा बचत/जन धन बैंक खाता अनिवार्य।",
+        docs: ["Aadhaar Card", "Savings / Jan Dhan Bank Account", "Nominee Details"],
+        applyUrl: "https://eshram.gov.in/Schemes",
+        check: (p) => {
+          const ok = p.age >= 18 && p.age <= 70;
+          return {
+            eligible: ok,
+            reasons: [{ ok, text: ok ? `आपकी उम्र (${p.age}) सुरक्षा बीमा (18–70) के लिए पात्र है` : "बीमा के लिए आयु 18–70 वर्ष होनी चाहिए" }]
+          };
+        }
+      },
+      {
+        id: "bihar-bscc",
+        whoIsItFor: "बिहार राज्य के निवासी 12वीं पास छात्र (अधिकतम उम्र 25 वर्ष) जो मान्यता प्राप्त कॉलेज में उच्च शिक्षा लेना चाहते हैं।",
+        whatYouGet: ["BA, B.Sc, B.Tech, MBBS, पॉलिटेक्निक आदि के लिए ₹4 लाख तक लोन", "कॉलेज फीस, किताबों और लैपटॉप के खर्च की सुविधा", "कोर्स पूरा होने व नौकरी लगने के बाद ही लोन की वापसी शुरू"],
+        name: "Bihar Student Credit Card Scheme (BSCC)",
+        nameHi: "बिहार स्टूडेंट क्रेडिट कार्ड योजना",
+        level: "State (Bihar)",
+        ministry: "Education Dept., Govt. of Bihar",
+        categories: ["state", "scholarship"],
+        benefit: "उच्च शिक्षा (BA, B.Sc, B.Tech, MBBS, Polytechnic) के लिए ₹4 लाख तक का न्यूनतम ब्याज लोन",
+        eligibilityText: "बिहार के निवासी जिन्होंने 12वीं पास की है और जिनकी उम्र आवेदन के समय 25 वर्ष तक है।",
+        docs: ["Aadhaar Card", "10th & 12th Marksheet", "Bihar Residence Certificate", "College Admission Letter"],
+        applyUrl: "https://www.7nishchay-yuvaupmission.bihar.gov.in/",
+        check: (p) => {
+          const stateOk = p.state === "Bihar";
+          const occOk = p.occupation === "student";
+          const ageOk = p.age <= 25;
+          return {
+            eligible: stateOk && occOk && ageOk,
+            reasons: [
+              { ok: stateOk, text: stateOk ? "बिहार राज्य निवासी पात्र" : "केवल बिहार राज्य के छात्रों के लिए" },
+              { ok: occOk, text: occOk ? "छात्र श्रेणी पात्र" : "उच्च शिक्षा के छात्रों के लिए" },
+              { ok: ageOk, text: ageOk ? `उम्र (${p.age}) 25 वर्ष से कम है` : "अधिकतम आयु 25 वर्ष है" }
+            ]
+          };
+        }
+      },
+      {
+        id: "bihar-pms",
+        whoIsItFor: "बिहार राज्य के मूल निवासी BC/OBC, EBC, SC और ST वर्ग के छात्र जो मान्यता प्राप्त संस्थान में पोस्ट-मैट्रिक कोर्स कर रहे हैं।",
+        whatYouGet: ["सरकारी व मान्यता प्राप्त कॉलेजों में पढ़ाई हेतु सीधी छात्रवृत्ति", "आधार सीडेड छात्र के एकल बैंक खाते में DBT भुगतान", "ऑनलाइन आवेदन व स्थिति ट्रैकिंग की पूरी सुविधा"],
+        name: "Bihar Post Matric Scholarship (PMS)",
+        nameHi: "बिहार पोस्ट मैट्रिक छात्रवृत्ति योजना (BC/EBC/SC/ST)",
+        level: "State (Bihar)",
+        ministry: "Directorate of Secondary Education, Bihar",
+        categories: ["state", "scholarship", "caste", "income"],
+        benefit: "BC, EBC, SC और ST वर्ग के छात्रों को पोस्ट-मैट्रिक पढ़ाई हेतु सीधी छात्रवृत्ति (DBT)",
+        eligibilityText: "बिहार के निवासी BC, EBC, SC या ST छात्र जो मान्यता प्राप्त संस्थान में पढ़ रहे हैं।",
+        docs: ["Aadhaar Card", "Caste Certificate", "Income Certificate", "Bihar Residence Proof", "Single Bank Account (DBT Seeded)"],
+        applyUrl: "https://web.umang.gov.in/landing/department/post-matric-scholarship-bihar.html",
+        check: (p) => {
+          const stateOk = p.state === "Bihar";
+          const casteOk = ["OBC", "EBC", "SC", "ST"].includes(p.caste);
+          const occOk = p.occupation === "student";
+          return {
+            eligible: stateOk && casteOk && occOk,
+            reasons: [
+              { ok: stateOk, text: stateOk ? "बिहार राज्य लागू है" : "केवल बिहार राज्य के छात्रों के लिए" },
+              { ok: casteOk, text: casteOk ? `${p.caste} वर्ग छात्रवृत्ति के लिए पात्र` : "केवल BC/OBC, EBC, SC व ST वर्ग के लिए" },
+              { ok: occOk, text: occOk ? "छात्र श्रेणी पात्र" : "केवल पोस्ट-मैट्रिक छात्रों के लिए" }
+            ]
+          };
+        }
+      }
+    ];
+
+    // ---------- APP STATE ----------
+    let state = {
+      lang: "hi",
+      activeNav: "schemes",
+      activeCategory: "all",
+      searchQuery: "",
+      eligibleOnly: false,
+      profile: null, // null until user submits form
+      saved: {}, // { [schemeId]: { status: 'Saved' | 'Applied' | 'Approved', date: '...' } }
+      selectedSchemeId: null
+    };
+
+    try {
+      const stored = localStorage.getItem("yojanamitra_state_v1");
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (parsed.saved) state.saved = parsed.saved;
+        if (parsed.profile) state.profile = parsed.profile;
+        if (parsed.lang && TRANSLATIONS[parsed.lang]) state.lang = parsed.lang;
+      }
+    } catch (e) {}
+
+    function persistState() {
+      try {
+        localStorage.setItem("yojanamitra_state_v1", JSON.stringify({
+          saved: state.saved,
+          profile: state.profile,
+          lang: state.lang
+        }));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    function applyTranslations() {
+      const t = TRANSLATIONS[state.lang] || TRANSLATIONS.hi;
+      document.getElementById("lbl-tagline").textContent = t.tagline;
+      document.querySelectorAll(".nav-lbl-schemes").forEach(el => el.textContent = t.schemes);
+      document.querySelectorAll(".nav-lbl-eligibility").forEach(el => el.textContent = t.eligibility);
+      document.querySelectorAll(".nav-lbl-tracker").forEach(el => el.textContent = t.tracker);
+      document.querySelectorAll(".nav-lbl-devplan").forEach(el => el.textContent = t.devplan);
+      document.getElementById("lbl-hero-badge").textContent = t.heroBadge;
+      document.getElementById("lbl-hero-title").textContent = t.heroTitle;
+      document.getElementById("lbl-hero-sub").textContent = t.heroSub;
+      document.getElementById("lbl-hero-cta").textContent = t.heroCta;
+      document.getElementById("lbl-stat-total").textContent = t.statTotal;
+      document.getElementById("lbl-stat-eligible").textContent = t.statEligible;
+      document.getElementById("lbl-stat-langs").textContent = t.statLangs;
+      document.getElementById("lbl-eligible-only").textContent = t.eligibleOnly;
+      document.getElementById("lbl-form-title").textContent = t.formTitle;
+      document.getElementById("lbl-form-sub").textContent = t.formSub;
+      document.getElementById("lbl-btn-find").textContent = t.btnFind;
+      document.getElementById("lbl-tracker-title").textContent = t.trackerTitle;
+      document.getElementById("search-input").placeholder = t.searchPlaceholder;
+      document.getElementById("lang-select").value = state.lang;
+      document.documentElement.dir = state.lang === "ur" ? "rtl" : "ltr";
+    }
+
+    function switchNav(nav) {
+      state.activeNav = nav;
+      ["schemes", "eligibility", "tracker", "ai", "devplan"].forEach(id => {
+        document.getElementById("view-" + id).classList.toggle("hidden", id !== nav);
+      });
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("tab-active", btn.dataset.nav === nav);
+      });
+      if (nav === "tracker") renderTracker();
+      if (nav === "schemes") renderSchemes();
+      if (nav === "ai") renderAiMessages();
+      lucide.createIcons();
+    }
+
+    function renderCategories() {
+      const container = document.getElementById("category-chips");
+      container.innerHTML = CATEGORIES.map(c => `
+        <button data-cat="${c.id}" class="cat-chip shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-xs font-bold transition ${state.activeCategory === c.id ? "chip-active" : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"}">
+          <i data-lucide="${c.icon}" class="w-3.5 h-3.5"></i>
+          <span>${c.label}</span>
+        </button>
+      `).join("");
+      container.querySelectorAll(".cat-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeCategory = btn.dataset.cat;
+          renderCategories();
+          renderSchemes();
+        });
+      });
+    }
+
+    function evaluateScheme(scheme) {
+      if (!state.profile) return { eligible: true, checked: false, reasons: [] };
+      const res = scheme.check(state.profile);
+      return { ...res, checked: true };
+    }
+
+    function updateBannerAndBadges() {
+      const banner = document.getElementById("profile-banner");
+      if (state.profile) {
+        const p = state.profile;
+        banner.classList.remove("hidden");
+        document.getElementById("banner-summary").textContent =
+          `${p.state} • Age ${p.age} • ${p.caste} • ₹${Number(p.income).toLocaleString("en-IN")}/yr • ${p.occupation} • ${p.area}`;
+      } else {
+        banner.classList.add("hidden");
+      }
+
+      const count = Object.keys(state.saved).length;
+      document.getElementById("badge-tracker-desktop").textContent = count;
+      document.getElementById("badge-tracker-mobile").textContent = count;
+    }
+
+    function renderSchemes() {
+      updateBannerAndBadges();
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const evaluated = SCHEMES.map(s => ({ scheme: s, eval: evaluateScheme(s) }));
+      const eligibleCount = evaluated.filter(x => x.eval.eligible).length;
+      document.getElementById("stat-total").textContent = SCHEMES.length;
+      document.getElementById("stat-eligible").textContent = eligibleCount;
+
+      let filtered = evaluated.filter(({ scheme, eval: ev }) => {
+        if (state.activeCategory !== "all" && !scheme.categories.includes(state.activeCategory)) return false;
+        if (state.eligibleOnly && state.profile && !ev.eligible) return false;
+        if (q) {
+          const hay = `${scheme.name} ${scheme.nameHi} ${scheme.level} ${scheme.ministry} ${scheme.benefit} ${scheme.categories.join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      // Sort eligible schemes first when profile is active
+      if (state.profile) {
+        filtered.sort((a, b) => Number(b.eval.eligible) - Number(a.eval.eligible));
+      }
+
+      const grid = document.getElementById("schemes-grid");
+      const empty = document.getElementById("schemes-empty");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        lucide.createIcons();
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = filtered.map(({ scheme: s, eval: ev }) => {
+        const isSaved = Boolean(state.saved[s.id]);
+        const levelColor = s.level.startsWith("Central")
+          ? "bg-blue-50 text-blue-700 border-blue-200"
+          : "bg-purple-50 text-purple-700 border-purple-200";
+        const eligBadge = ev.checked
+          ? ev.eligible
+            ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"><i data-lucide="check-circle-2" class="w-3 h-3"></i>पात्र (Eligible)</span>`
+            : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200"><i data-lucide="minus-circle" class="w-3 h-3"></i>शर्तें जांचें</span>`
+          : "";
+
+        return `
+          <article class="bg-white rounded-2xl border ${ev.checked && ev.eligible ? "border-emerald-200 ring-1 ring-emerald-100" : "border-slate-200"} p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${levelColor}">${s.level}</span>
+                  ${eligBadge}
+                </div>
+                <button data-save="${s.id}" aria-label="Save scheme" class="save-btn p-1.5 rounded-lg border ${isSaved ? "bg-orange-50 border-orange-200 text-orange-600" : "border-slate-200 text-slate-400 hover:text-slate-700"} transition shrink-0">
+                  <i data-lucide="${isSaved ? "bookmark-check" : "bookmark"}" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${state.lang === "en" ? s.name : s.nameHi}</h3>
+              <p class="text-[11px] font-medium text-slate-500 mt-0.5">${state.lang === "en" ? s.ministry : s.name}</p>
+
+              <div class="mt-2.5 p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/70">
+                <p class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-800 mb-1 flex items-center gap-1">
+                  <i data-lucide="gift" class="w-3 h-3"></i> क्या-क्या मिलेगा:
+                </p>
+                <ul class="space-y-0.5 text-[11px] font-medium text-emerald-950">
+                  ${(s.whatYouGet || [s.benefit]).map(item => `<li class="flex items-start gap-1.5"><span class="text-emerald-600 font-bold">•</span><span>${item}</span></li>`).join("")}
+                </ul>
+              </div>
+
+              <div class="mt-2 p-2.5 rounded-xl bg-blue-50/60 border border-blue-200/60">
+                <p class="text-[10px] font-extrabold uppercase tracking-wide text-blue-800 mb-0.5 flex items-center gap-1">
+                  <i data-lucide="users" class="w-3 h-3"></i> किसके लिए है:
+                </p>
+                <p class="text-[11px] text-slate-700 leading-snug">${s.whoIsItFor || s.eligibilityText}</p>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-2.5 border-t border-slate-100 space-y-2">
+              <a href="${s.applyUrl}" target="_blank" rel="noopener noreferrer" data-track="${s.id}" class="direct-apply-link w-full text-left px-2.5 py-1.5 rounded-lg bg-blue-50/70 hover:bg-blue-100/80 border border-blue-200/70 text-blue-700 text-[11px] font-semibold flex items-center justify-between gap-2 transition">
+                <span class="truncate flex items-center gap-1.5">
+                  <i data-lucide="globe" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span class="truncate">${s.applyUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+                </span>
+                <i data-lucide="external-link" class="w-3 h-3 shrink-0"></i>
+              </a>
+              <div class="flex items-center gap-2">
+                <button data-open="${s.id}" class="open-btn px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold transition inline-flex items-center justify-center gap-1">
+                  <span>विवरण</span>
+                </button>
+                <a href="${s.applyUrl}" target="_blank" rel="noopener noreferrer" data-track="${s.id}" class="direct-apply-link flex-1 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition inline-flex items-center justify-center gap-1.5 shadow-xs">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  <span>Approve & Open Website</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".open-btn").forEach(btn => {
+        btn.addEventListener("click", () => openModal(btn.dataset.open));
+      });
+      grid.querySelectorAll(".save-btn").forEach(btn => {
+        btn.addEventListener("click", () => toggleSave(btn.dataset.save));
+      });
+      grid.querySelectorAll(".direct-apply-link").forEach(link => {
+        link.addEventListener("click", () => {
+          toggleSave(link.dataset.track, "Applied");
+        });
+      });
+      lucide.createIcons();
+    }
+
+    function toggleSave(id, forceStatus) {
+      if (state.saved[id] && !forceStatus) {
+        delete state.saved[id];
+        showToast("सेव सूची से हटाया गया");
+      } else {
+        state.saved[id] = {
+          status: forceStatus || (state.saved[id] ? state.saved[id].status : "Saved"),
+          date: new Date().toLocaleDateString("en-IN")
+        };
+        showToast(forceStatus === "Applied" ? "आवेदन सूची में जोड़ा गया!" : "योजना सेव हो गई!");
+      }
+      persistState();
+      renderSchemes();
+      if (state.activeNav === "tracker") renderTracker();
+      if (state.selectedSchemeId === id) updateModalSaveBtn();
+    }
+
+    function updateModalSaveBtn() {
+      const btn = document.getElementById("modal-save-btn");
+      const saved = Boolean(state.saved[state.selectedSchemeId]);
+      btn.innerHTML = saved
+        ? `<i data-lucide="bookmark-check" class="w-4 h-4 text-orange-600"></i><span class="text-orange-700">सेव है</span>`
+        : `<i data-lucide="bookmark" class="w-4 h-4"></i><span>सेव करें</span>`;
+      lucide.createIcons();
+    }
+
+    function openModal(id) {
+      const s = SCHEMES.find(x => x.id === id);
+      if (!s) return;
+      state.selectedSchemeId = id;
+      const ev = evaluateScheme(s);
+
+      document.getElementById("modal-badges").innerHTML = `
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">${s.level}</span>
+        ${ev.checked ? (ev.eligible
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">आप पात्र हैं</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200">पात्रता शर्तें जांचें</span>`
+        ) : ""}
+      `;
+      document.getElementById("modal-title").textContent = state.lang === "en" ? s.name : s.nameHi;
+      document.getElementById("modal-ministry").textContent = `${s.name} • ${s.ministry}`;
+      document.getElementById("modal-benefit").textContent = s.benefit;
+      document.getElementById("modal-what-list").innerHTML = (s.whatYouGet || []).map(item => `
+        <li class="flex items-start gap-2">
+          <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5"></i>
+          <span>${item}</span>
+        </li>
+      `).join("");
+      document.getElementById("modal-who-text").textContent = s.whoIsItFor || s.eligibilityText;
+      document.getElementById("modal-elig-text").textContent = s.eligibilityText;
+
+      document.getElementById("modal-reasons").innerHTML = ev.reasons.map(r => `
+        <li class="flex items-center gap-1.5 ${r.ok ? "text-emerald-700" : "text-amber-700"} font-semibold">
+          <i data-lucide="${r.ok ? "check-circle-2" : "alert-circle"}" class="w-3.5 h-3.5 shrink-0"></i>
+          <span>${r.text}</span>
+        </li>
+      `).join("");
+
+      document.getElementById("modal-docs").innerHTML = s.docs.map(d => `
+        <li class="flex items-center gap-1.5 p-2 rounded-lg bg-slate-50 border border-slate-200">
+          <i data-lucide="file-text" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i>
+          <span>${d}</span>
+        </li>
+      `).join("");
+
+      const link = document.getElementById("modal-apply-link");
+      link.href = s.applyUrl;
+      link.onclick = () => {
+        toggleSave(s.id, "Applied");
+      };
+
+      updateModalSaveBtn();
+      document.getElementById("scheme-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById("scheme-modal").classList.add("hidden");
+      state.selectedSchemeId = null;
+    }
+
+    function renderTracker() {
+      updateBannerAndBadges();
+      const ids = Object.keys(state.saved);
+      const list = document.getElementById("tracker-list");
+      const empty = document.getElementById("tracker-empty");
+
+      if (ids.length === 0) {
+        list.innerHTML = "";
+        empty.classList.remove("hidden");
+        lucide.createIcons();
+        return;
+      }
+      empty.classList.add("hidden");
+
+      list.innerHTML = ids.map(id => {
+        const s = SCHEMES.find(x => x.id === id);
+        if (!s) return "";
+        const item = state.saved[id];
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">${s.level}</span>
+                <span class="text-[11px] text-slate-400">Updated: ${item.date}</span>
+              </div>
+              <h3 class="text-sm font-extrabold text-slate-900">${state.lang === "en" ? s.name : s.nameHi}</h3>
+              <p class="text-xs text-slate-600 mt-0.5">${s.benefit}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <select data-status="${id}" class="status-select px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white focus:ring-2 focus:ring-orange-500">
+                <option value="Saved" ${item.status === "Saved" ? "selected" : ""}>Saved (सेव)</option>
+                <option value="Applied" ${item.status === "Applied" ? "selected" : ""}>Applied (आवेदित)</option>
+                <option value="Approved" ${item.status === "Approved" ? "selected" : ""}>Approved (स्वीकृत)</option>
+              </select>
+              <button data-approve="${id}" class="tracker-approve-btn px-3 py-1.5 rounded-lg bg-orange-600 text-white text-xs font-bold hover:bg-orange-700 inline-flex items-center gap-1">
+                <span>पोर्टल</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </button>
+              <button data-remove="${id}" class="remove-btn p-1.5 rounded-lg border border-slate-200 text-slate-400 hover:text-red-600 hover:border-red-200">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll(".status-select").forEach(sel => {
+        sel.addEventListener("change", () => {
+          state.saved[sel.dataset.status].status = sel.value;
+          state.saved[sel.dataset.status].date = new Date().toLocaleDateString("en-IN");
+          persistState();
+          showToast(`स्थिति अपडेट की गई: ${sel.value}`);
+        });
+      });
+      list.querySelectorAll(".remove-btn").forEach(btn => {
+        btn.addEventListener("click", () => toggleSave(btn.dataset.remove));
+      });
+      list.querySelectorAll(".tracker-approve-btn").forEach(btn => {
+        btn.addEventListener("click", () => openApprovalModal(btn.dataset.approve));
+      });
+      lucide.createIcons();
+    }
+
+    // ---------- EVENT BINDINGS ----------
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchNav(btn.dataset.nav));
+    });
+    document.getElementById("btn-hero-check").addEventListener("click", () => switchNav("eligibility"));
+    document.getElementById("btn-go-schemes").addEventListener("click", () => switchNav("schemes"));
+    document.getElementById("btn-edit-profile").addEventListener("click", () => switchNav("eligibility"));
+    document.getElementById("btn-clear-profile").addEventListener("click", () => {
+      state.profile = null;
+      state.eligibleOnly = false;
+      document.getElementById("toggle-eligible-only").checked = false;
+      persistState();
+      renderSchemes();
+      showToast("पात्रता फ़िल्टर हटाया गया");
+    });
+
+    document.getElementById("lang-select").addEventListener("change", (e) => {
+      state.lang = e.target.value;
+      persistState();
+      applyTranslations();
+      renderSchemes();
+      if (state.activeNav === "tracker") renderTracker();
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderSchemes();
+    });
+
+    document.getElementById("toggle-eligible-only").addEventListener("change", (e) => {
+      state.eligibleOnly = e.target.checked;
+      if (state.eligibleOnly && !state.profile) {
+        showToast("पहले 'पात्रता जांचें' में अपनी जानकारी भरें");
+        e.target.checked = false;
+        state.eligibleOnly = false;
+        switchNav("eligibility");
+        return;
+      }
+      renderSchemes();
+    });
+
+    document.getElementById("eligibility-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const age = parseInt(document.getElementById("f-age").value, 10);
+      if (isNaN(age) || age < 1 || age > 110) {
+        showToast("कृपया सही उम्र (1–110) दर्ज करें");
+        return;
+      }
+      state.profile = {
+        state: document.getElementById("f-state").value,
+        age,
+        gender: document.getElementById("f-gender").value,
+        caste: document.getElementById("f-caste").value,
+        income: parseInt(document.getElementById("f-income").value, 10),
+        occupation: document.getElementById("f-occupation").value,
+        area: document.getElementById("f-area").value,
+        bpl: document.getElementById("f-bpl").checked,
+        taxpayer: document.getElementById("f-taxpayer").checked
+      };
+      state.eligibleOnly = true;
+      document.getElementById("toggle-eligible-only").checked = true;
+      persistState();
+      switchNav("schemes");
+      showToast("आपकी पात्र योजनाएं मिल गईं!");
+    });
+
+    document.getElementById("btn-reset-form").addEventListener("click", () => {
+      document.getElementById("eligibility-form").reset();
+      state.profile = null;
+      state.eligibleOnly = false;
+      document.getElementById("toggle-eligible-only").checked = false;
+      persistState();
+      showToast("फ़ॉर्म रीसेट किया गया");
+    });
+
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    document.getElementById("modal-save-btn").addEventListener("click", () => {
+      if (state.selectedSchemeId) toggleSave(state.selectedSchemeId);
+    });
+    document.getElementById("scheme-modal").addEventListener("click", (e) => {
+      if (e.target.id === "scheme-modal") closeModal();
+    });
+
+    // ---------- APPROVAL MODAL ----------
+    let approvalSchemeId = null;
+
+    function updateApprovalProceedBtn() {
+      const btn = document.getElementById("appr-proceed");
+      btn.classList.remove("bg-slate-300", "text-slate-500", "pointer-events-none");
+      btn.classList.add("bg-emerald-600", "hover:bg-emerald-700", "text-white", "shadow-sm");
+    }
+
+    function openApprovalModal(id) {
+      const s = SCHEMES.find(x => x.id === id);
+      if (!s) return;
+      approvalSchemeId = id;
+      document.getElementById("appr-title").textContent = state.lang === "en" ? s.name : s.nameHi;
+      document.getElementById("appr-url-display").textContent = "आधिकारिक वेबसाइट: " + s.applyUrl;
+
+      const listEl = document.getElementById("appr-checklist");
+      listEl.innerHTML = s.docs.map(d => `
+        <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-orange-50/40 border border-orange-200/60 hover:bg-orange-50 cursor-pointer transition">
+          <input type="checkbox" class="appr-check w-4 h-4 rounded text-orange-600 focus:ring-orange-500 shrink-0" />
+          <span class="text-xs font-semibold text-slate-800">${d} तैयार है</span>
+        </label>
+      `).join("");
+
+      document.getElementById("appr-consent-info").checked = false;
+      document.getElementById("appr-consent-redirect").checked = false;
+
+      document.querySelectorAll("#approval-modal .appr-check").forEach(cb => {
+        cb.addEventListener("change", updateApprovalProceedBtn);
+      });
+
+      const proceed = document.getElementById("appr-proceed");
+      proceed.href = s.applyUrl;
+      proceed.onclick = () => {
+        toggleSave(s.id, "Applied");
+        closeApprovalModal();
+      };
+
+      updateApprovalProceedBtn();
+      document.getElementById("approval-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closeApprovalModal() {
+      document.getElementById("approval-modal").classList.add("hidden");
+      approvalSchemeId = null;
+    }
+
+    document.getElementById("appr-close").addEventListener("click", closeApprovalModal);
+    document.getElementById("appr-cancel").addEventListener("click", closeApprovalModal);
+    document.getElementById("approval-modal").addEventListener("click", (e) => {
+      if (e.target.id === "approval-modal") closeApprovalModal();
+    });
+    document.getElementById("appr-check-all").addEventListener("click", () => {
+      document.querySelectorAll("#approval-modal .appr-check").forEach(cb => cb.checked = true);
+      updateApprovalProceedBtn();
+    });
+
+    // ---------- YOJANAMITRA AI (GEMINI API + SMART FALLBACK) ----------
+    let geminiApiKey = "";
+    try {
+      geminiApiKey = localStorage.getItem("yojanamitra_gemini_key") || "";
+    } catch (e) {}
+
+    const AI_GREETING = "नमस्ते मित्र! क्या परेशानी है बताइए? अपनी समस्या लिखें — जैसे खेती, पढ़ाई/छात्रवृत्ति, पक्का घर, इलाज, पेंशन, महिला सहायता या काम/मजदूरी — मैं आपको सही सरकारी योजना और सीधा आवेदन लिंक बताऊँगा।";
+
+    let aiMessages = [
+      { role: "bot", text: AI_GREETING, schemeIds: [] }
+    ];
+    let aiLoading = false;
+
+    function updateAiKeyBadge() {
+      const badge = document.getElementById("ai-mode-badge");
+      if (geminiApiKey) {
+        badge.textContent = "Gemini Live";
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/25 text-blue-200 border border-blue-400/40 shrink-0";
+      } else {
+        badge.textContent = "Smart Assistant";
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 shrink-0";
+      }
+      const keyInput = document.getElementById("ai-api-key");
+      if (keyInput && geminiApiKey && !keyInput.value) keyInput.value = geminiApiKey;
+    }
+
+    function speakText(text) {
+      try {
+        if (!("speechSynthesis" in window)) {
+          showToast("आपके ब्राउज़र में वॉइस सपोर्ट उपलब्ध नहीं है");
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(text);
+        utt.lang = state.lang === "en" ? "en-IN" : "hi-IN";
+        window.speechSynthesis.speak(utt);
+      } catch (e) {}
+    }
+
+    function renderAiMessages() {
+      updateAiKeyBadge();
+      const box = document.getElementById("ai-messages");
+      if (!box) return;
+      box.innerHTML = aiMessages.map((m, idx) => {
+        if (m.role === "user") {
+          return `
+            <div class="flex justify-end fade-in">
+              <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-tr-sm bg-orange-600 text-white text-xs sm:text-sm shadow-sm leading-relaxed">
+                ${m.text.replace(/</g, "&lt;").replace(/>/g, "&gt;")}
+              </div>
+            </div>`;
+        }
+        const schemesHtml = (m.schemeIds || []).map(sid => {
+          const s = SCHEMES.find(x => x.id === sid);
+          if (!s) return "";
+          return `
+            <div class="mt-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <p class="text-xs font-extrabold text-slate-900">${s.nameHi}</p>
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-blue-50 text-blue-700 border border-blue-200 shrink-0">${s.level}</span>
+              </div>
+              <p class="text-[11px] text-emerald-800 font-semibold">${s.benefit}</p>
+              <a href="${s.applyUrl}" target="_blank" rel="noopener noreferrer" data-ai-track="${s.id}" class="ai-apply-link inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <span>Approve & Open Website</span>
+              </a>
+            </div>`;
+        }).join("");
+
+        return `
+          <div class="flex items-start gap-2.5 fade-in">
+            <div class="w-8 h-8 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="bot" class="w-4 h-4"></i>
+            </div>
+            <div class="max-w-[88%] px-3.5 py-2.5 rounded-2xl rounded-tl-sm bg-white border border-slate-200 shadow-xs text-xs sm:text-sm text-slate-800 leading-relaxed">
+              <div class="whitespace-pre-line">${m.text.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>
+              ${schemesHtml}
+              <button type="button" data-speak="${idx}" class="ai-speak-btn mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-slate-400 hover:text-orange-600 transition">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                <span>सुनें</span>
+              </button>
+            </div>
+          </div>`;
+      }).join("");
+
+      if (aiLoading) {
+        box.innerHTML += `
+          <div class="flex items-start gap-2.5">
+            <div class="w-8 h-8 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center shrink-0">
+              <i data-lucide="bot" class="w-4 h-4"></i>
+            </div>
+            <div class="px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-xs text-slate-500 font-semibold">
+              मित्र, आपकी परेशानी समझकर सबसे सही योजना ढूँढ रहा हूँ...
+            </div>
+          </div>`;
+      }
+
+      box.querySelectorAll(".ai-speak-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const msg = aiMessages[Number(btn.dataset.speak)];
+          if (msg) speakText(msg.text);
+        });
+      });
+      box.querySelectorAll(".ai-apply-link").forEach(link => {
+        link.addEventListener("click", () => toggleSave(link.dataset.aiTrack, "Applied"));
+      });
+      box.scrollTop = box.scrollHeight;
+      lucide.createIcons();
+    }
+
+    function matchSchemesLocal(query) {
+      const q = query.toLowerCase();
+      const matched = [];
+      const add = (id) => { if (!matched.includes(id)) matched.push(id); };
+
+      if (/किसान|kisan|खेती|kheti|फसल|fasal|खाद|farmer|land|जमीन/.test(q)) {
+        add("pm-kisan"); add("pmfby"); add("pm-kisan-maandhan");
+      }
+      if (/छात्र|पढ़ाई|padhai|स्कूल|कॉलेज|scholarship|छात्रवृत्ति|student|loan|लोन|credit/.test(q)) {
+        add("nsp-scholarship"); add("bihar-bscc"); add("bihar-pms");
+      }
+      if (/घर|मकान|आवास|awas|ghar|house|home|पक्का|बनाना/.test(q)) {
+        add("pmay-g"); add("pmay-u");
+      }
+      if (/मजदूर|श्रमिक|labour|mazdoor|काम|kaam|कारीगर|artisan|विश्वकर्मा|रिक्शा|दर्जी|बढ़ई|लोहार|e-shram|eshram/.test(q)) {
+        add("eshram"); add("pmsym"); add("pm-vishwakarma");
+      }
+      if (/महिला|औरत|woman|women|गर्भवती|pregnant|बच्ची|डिलीवरी|मातृ|business|बिजनेस|उद्यम/.test(q)) {
+        add("pmmvy"); add("stand-up-india");
+      }
+      if (/इलाज|अस्पताल|बीमार|दवा|स्वास्थ्य|health|hospital|doctor|ayushman|आयुष्मान|बीमा|insurance/.test(q)) {
+        add("ayushman-pmjay"); add("pmjjby-pmsby");
+      }
+      if (/पेंशन|pension|बुढ़ापा|वृद्ध|60|old|retire|रिटायर/.test(q)) {
+        add("apy"); add("pmsym"); add("pm-kisan-maandhan");
+      }
+      if (/पैसा|paise|money|गरीब|garib|bpl|मदद|सहायता|help/.test(q) && matched.length === 0) {
+        add("ayushman-pmjay"); add("eshram"); add("pmay-g");
+      }
+
+      if (matched.length === 0) {
+        return {
+          text: "मित्र, आपकी बात समझ आया! कृपया थोड़ा और बताइए — जैसे आप किसान हैं, छात्र हैं, मजदूर हैं, महिला हैं, या आपको घर/इलाज/पेंशन की ज़रूरत है? नीचे कुछ लोकप्रिय योजनाएं हैं जिनसे आप शुरुआत कर सकते हैं:",
+          schemeIds: ["ayushman-pmjay", "pm-kisan", "eshram"]
+        };
+      }
+      return {
+        text: "मित्र, आपकी परेशानी के लिए ये सबसे उपयोगी सरकारी योजनाएं मिली हैं। नीचे दिए गए बटन से आप सीधे आधिकारिक वेबसाइट खोलकर आवेदन कर सकते हैं:",
+        schemeIds: matched.slice(0, 4)
+      };
+    }
+
+    async function askYojanaMitraAI(userText) {
+      aiMessages.push({ role: "user", text: userText });
+      aiLoading = true;
+      renderAiMessages();
+
+      const localMatch = matchSchemesLocal(userText);
+
+      if (geminiApiKey) {
+        try {
+          const schemeSummary = SCHEMES.map(s => `- ${s.nameHi} (${s.name}) [${s.level}]: ${s.benefit} | पात्रता: ${s.whoIsItFor}`).join("\n");
+          const sysPrompt = `You are YojanaMitra AI, a helpful Indian government scheme assistant. Always reply warmly in simple Hindi/Hinglish addressing the user as "मित्र". Explain clearly what help/scheme solves their problem, what they will get, and required documents. Only recommend from these verified schemes when relevant:\n${schemeSummary}`;
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ role: "user", parts: [{ text: `${sysPrompt}\n\nUser problem: ${userText}` }] }]
+            })
+          });
+          if (!resp.ok) throw new Error("Gemini API error");
+          const data = await resp.json();
+          const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (replyText) {
+            aiLoading = false;
+            aiMessages.push({ role: "bot", text: replyText.trim(), schemeIds: localMatch.schemeIds });
+            renderAiMessages();
+            return;
+          }
+        } catch (err) {
+          showToast("Gemini API कनेक्ट नहीं हो सका — स्मार्ट असिस्टेंट से जवाब दिया जा रहा है");
+        }
+      }
+
+      // Built-in smart fallback response
+      setTimeout(() => {
+        aiLoading = false;
+        aiMessages.push({ role: "bot", text: localMatch.text, schemeIds: localMatch.schemeIds });
+        renderAiMessages();
+      }, 350);
+    }
+
+    document.getElementById("ai-fab").addEventListener("click", () => switchNav("ai"));
+    document.getElementById("ai-key-toggle").addEventListener("click", () => {
+      document.getElementById("ai-key-panel").classList.toggle("hidden");
+    });
+    document.getElementById("ai-save-key").addEventListener("click", () => {
+      const val = document.getElementById("ai-api-key").value.trim();
+      geminiApiKey = val;
+      try { localStorage.setItem("yojanamitra_gemini_key", val); } catch (e) {}
+      updateAiKeyBadge();
+      document.getElementById("ai-key-panel").classList.add("hidden");
+      showToast(val ? "Gemini API Key सेव हो गई!" : "API Key हटा दी गई");
+    });
+    document.getElementById("ai-clear-key").addEventListener("click", () => {
+      geminiApiKey = "";
+      document.getElementById("ai-api-key").value = "";
+      try { localStorage.removeItem("yojanamitra_gemini_key"); } catch (e) {}
+      updateAiKeyBadge();
+      showToast("API Key हटा दी गई");
+    });
+    document.getElementById("ai-reset-chat").addEventListener("click", () => {
+      aiMessages = [{ role: "bot", text: AI_GREETING, schemeIds: [] }];
+      renderAiMessages();
+      showToast("चैट रीसेट की गई");
+    });
+    document.querySelectorAll(".ai-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (aiLoading) return;
+        askYojanaMitraAI(btn.dataset.prompt);
+      });
+    });
+    document.getElementById("ai-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (aiLoading) return;
+      const input = document.getElementById("ai-input");
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = "";
+      askYojanaMitraAI(val);
+    });
+
+    // ---------- INIT ----------
+    applyTranslations();
+    renderCategories();
+    switchNav("schemes");
+    renderSchemes();
+  </script>
+</body>
+</html>
