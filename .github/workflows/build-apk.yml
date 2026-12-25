@@ -2,8 +2,11 @@ name: Build YojanaMitra Android APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, build-apk ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -32,7 +35,9 @@ jobs:
           java-version: 17
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
 
       - name: Install dependencies
         run: npm install
@@ -50,10 +55,27 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
+      - name: Prepare APK file
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk YojanaMitra-debug.apk
+
       - name: Upload YojanaMitra APK
         uses: actions/upload-artifact@v4
         with:
           name: YojanaMitra-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: YojanaMitra-debug.apk
           retention-days: 30
+
+      - name: Publish APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v1.0.0-debug >/dev/null 2>&1; then
+            gh release upload v1.0.0-debug YojanaMitra-debug.apk --clobber
+          else
+            gh release create v1.0.0-debug YojanaMitra-debug.apk \
+              --target "${{ github.sha }}" \
+              --prerelease \
+              --title "YojanaMitra v1.0.0 (Debug APK)" \
+              --notes "Built automatically by GitHub Actions from commit ${{ github.sha }} (package: com.yojanamitra.app, debug-signed)."
+          fi
           
